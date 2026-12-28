@@ -1,0 +1,28 @@
+---
+// src/pages/404.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+
+const links = [
+  { href: '/resume', label: 'Resume' },
+  { href: '/work', label: 'Work' },
+  { href: '/certifications', label: 'Certifications' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<BaseLayout title={`Page Not Found | ${profile.name}`} description="This page does not exist or has moved.">
+  <div class="max-w-2xl mx-auto py-16 text-center space-y-6">
+    <div class="text-xs font-mono text-accent uppercase tracking-widest font-bold">Error 404</div>
+    <h1 class="text-3xl sm:text-5xl font-black font-mono text-mono-50 tracking-tight">Page not found</h1>
+    <p class="text-sm sm:text-base text-mono-300 leading-relaxed">
+      This page does not exist or has moved. Try one of these instead.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 font-mono text-xs">
+      <a href="/" class="px-4 py-2 rounded-lg bg-accent text-mono-950 font-bold hover:bg-gold-400 transition-all">Home</a>
+      {links.map(({ href, label }) => (
+        <a href={href} class="px-4 py-2 rounded-lg bg-mono-900 border border-mono-700 text-mono-300 hover:text-mono-50 transition-colors">{label}</a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
