@@ -123,22 +123,24 @@ const entries: CertificationEntry[] = [
     "completed": "2024-08-28",
     "category": "ai-ml",
     "tags": [
-      "AI / ML",
+      "AI Strategy",
       "UCCS"
     ],
     "image": "/img/Certificates/images/UCCS-AI-Certificate.zdoc(Hilliard-M.-Scott).jpg",
     "secondaryImage": "/img/UCCS-building-480.jpg",
     "pdf": "/img/Certificates/pdfs/UCCS-AI-Certificate.zdoc(Hilliard-M.-Scott).pdf",
-    "summary": "University of Colorado Colorado Springs Executive Education program covering neural network architectures, machine learning algorithms, and real-world AI system design.",
+    "summary": "Completed an eight-module University of Colorado Colorado Springs program on applying AI in business, managing its risks and leading its adoption.",
     "descriptions": [
-      "Completed the Strategic Artificial Intelligence Program through UCCS Executive Education, and was recognized as an Advisory Member of the certificate program."
+      "Also served as an Advisory Member of the certificate program, reviewing course material and advising instructors and students."
     ],
     "skills": [
-      "Neural network architectures",
-      "Machine learning algorithms",
-      "Natural language processing",
-      "Reinforcement learning",
-      "AI system design"
+      "AI strategy for business",
+      "AI's impact on jobs and industries",
+      "Generative AI",
+      "Bias, ethics and responsible use",
+      "AI security and risk",
+      "Measuring return on AI",
+      "Change management and AI adoption"
     ],
     "featured": true
   },

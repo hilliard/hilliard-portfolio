@@ -32,7 +32,7 @@ export const profile = {
     },
     {
       area: 'AI & Machine Learning',
-      skills: 'Neural Networks, RAG architectures, Model Context Protocol (MCP), Autonomous AI Agents',
+      skills: 'Generative AI applications, RAG architectures, Model Context Protocol (MCP), Autonomous AI Agents',
     },
     {
       area: 'Hardware & Firmware',
@@ -62,7 +62,7 @@ export const profile = {
   credentials: [
     {
       title: 'Strategic Artificial Intelligence Program, UCCS Executive Education (2024)',
-      detail: 'Certificate of Completion and Program Advisory Member, University of Colorado Colorado Springs.',
+      detail: 'Certificate of Completion, University of Colorado Colorado Springs. As a Program Advisory Member, reviewed course material and advised instructors and students.',
     },
     {
       title: 'USA Hockey Level 5 Master Coaching Credential',

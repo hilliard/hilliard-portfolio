@@ -293,24 +293,24 @@ const entries: CareerEntry[] = [
     id: "10",
     slug: "uccs-ai",
     title: "UCCS — Strategic AI & Technology",
-    role: "Advisor & AI Technologist",
+    role: "Advisory Member, Strategic AI Certificate Program",
     company: "University of Colorado Colorado Springs",
     location: "Colorado Springs, CO",
     domain: "cloud-ai-web",
-    tags: ["Artificial Intelligence", "Neural Networks", "UCCS", "Higher Education", "Research"],
+    tags: ["AI Strategy", "Responsible AI", "Change Management", "UCCS", "Executive Education"],
     image: "/img/Hscott-UCCS-AI-Certificate-480.jpg",
     heroImage: "/img/UCCS-classroom-3096.jpg",
-    summary: "Completed the Strategic Artificial Intelligence Program at UCCS Executive Education and served as a program Advisory Member, mastering neural network architectures, machine learning algorithms, and real-world AI system design.",
-    contentTitle: "Deep Academic Rigor in Modern Artificial Intelligence & Neural Systems",
+    summary: "Completed the Strategic Artificial Intelligence Program at UCCS Executive Education and served as an Advisory Member, reviewing course material and advising instructors and students. The program prepares professionals to plan, evaluate and lead AI adoption.",
+    contentTitle: "AI Strategy, Risk & Adoption for Organizations",
     content: [
-      "Completed advanced Artificial Intelligence certifications and coursework through the University of Colorado Colorado Springs (UCCS).",
-      "Mastered mathematical foundations of machine learning, backpropagation, deep convolutional and recurrent networks, NLP, and reinforcement learning.",
-      "Applied academic machine learning principles to modern production architectures, including retrieval-augmented generation (RAG) and autonomous agentic workflows."
+      "Completed the eight-module Strategic Artificial Intelligence Program through UCCS Executive Education in August 2024.",
+      "The program covered how AI affects jobs and industries, where to apply it in a business, and how to manage bias, security and ethical risks.",
+      "It also covered measuring the return on AI projects, assessing whether an organization is ready, and leading people through the change."
     ],
     achievements: [
-      "Awarded official UCCS Certificate in Artificial Intelligence.",
-      "Researched practical implementations of supervised, unsupervised, and deep neural architectures.",
-      "Synthesized academic AI principles with 30 years of systems engineering experience."
+      "Earned the UCCS Executive Education certificate for the Strategic Artificial Intelligence Program.",
+      "Reviewed course material and advised instructors and students as an Advisory Member of the program.",
+      "Combines AI strategy training with 30 years of systems engineering experience."
     ]
   },
 
