@@ -50,6 +50,11 @@ const { entry: job, previous: prevJob, next: nextJob } = found;
               📍 {job.location}
             </span>
           )}
+          {job.period && (
+            <span class="text-xs font-mono text-mono-400">
+              {job.period}
+            </span>
+          )}
         </div>
 
         {job.patent && (

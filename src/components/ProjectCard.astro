@@ -63,6 +63,10 @@ const { job } = Astro.props;
         {job.role}
       </div>
 
+      {job.period && (
+        <div class="text-xs font-mono text-mono-400 mt-1">{job.period}</div>
+      )}
+
       <p class="text-xs text-mono-300 mt-3 leading-relaxed line-clamp-3">
         {job.summary}
       </p>

@@ -28,7 +28,7 @@ export const engineeringPrinciples: PhilosophyPrinciple[] = [
     subtitle: "Reliability is an Architectural Decision",
     icon: "shield",
     quote: "Quality is never an accident; it is always the result of intelligent effort.",
-    description: "Having led QA teams at SketchUp (Trimble), ClickBank (processing millions in daily transactions), and Rebit (continuous data protection backup), I reject the notion of QA as an afterthought. High testability, continuous automated validation, and clear domain boundaries are non-negotiable prerequisites for agility.",
+    description: "Having led QA teams at SketchUp (Trimble), ClickBank (high-volume payment processing), and Rebit (continuous data protection backup), I reject the notion of QA as an afterthought. High testability, continuous automated validation, and clear domain boundaries are non-negotiable prerequisites for agility.",
     bullets: [
       "Test at the boundary: Automated unit tests, deterministic integration tests, and resilient end-to-end user flows.",
       "Graceful degradation: Systems must handle database outages, network drops, and external API failures without crashing.",

@@ -28,6 +28,16 @@ test('no job is listed twice', () => {
   }
 });
 
+test('job years are written consistently and run forwards', () => {
+  const written = careerItems.filter((job) => job.period && job.period !== '20+ Years');
+  for (const { company, period } of written) {
+    const years = period!.match(/^(\d{4})(?:–(\d{4}|Present))?$/);
+    assert.ok(years, `${company}: ${period}`);
+    const end = years[2] === 'Present' ? new Date().getFullYear() : Number(years[2] ?? years[1]);
+    assert.ok(Number(years[1]) <= end && end <= new Date().getFullYear(), `${company}: ${period}`);
+  }
+});
+
 test('every image and PDF exists, with matching upper and lower case', () => {
   const files = new Set(list('public').map((file) => `/${file}`));
   const used = [

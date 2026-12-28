@@ -15,6 +15,7 @@ interface CareerEntry {
   role: string;
   company: string;
   location?: string;
+  /** Years as shown to visitors, e.g. "1996–2000" or "2006–Present". */
   period?: string;
   domain: Exclude<(typeof careerDomains)[number]['id'], 'all'>;
   tags: string[];
@@ -46,7 +47,7 @@ const entries: CareerEntry[] = [
     role: "Founder & Chief Technical Advisor",
     company: "GoldTending Incorporated",
     location: "Westminster, CO",
-    period: "2018 - Present",
+    period: "2006–Present",
     domain: "cloud-ai-web",
     tags: ["AI Architecture", "System Design", "Cloud Systems", "Astro", "Fullstack", "Leadership"],
     image: "/img/Gold-Question-480.jpg",
@@ -74,6 +75,7 @@ const entries: CareerEntry[] = [
     role: "Sr. QA Engineer & Team Lead",
     company: "SketchUp (Trimble)",
     location: "Boulder, CO",
+    period: "2017–2024",
     domain: "cloud-ai-web",
     tags: ["SketchUp", "Ruby API", "3D Graphics", "Test Automation", "Agile Leadership"],
     image: "/img/SketchUp-tablet-480.jpg",
@@ -101,6 +103,7 @@ const entries: CareerEntry[] = [
     role: "System Architect & Database Consultant",
     company: "World Bank",
     location: "Addis Ababa, Ethiopia",
+    period: "2011–2014",
     domain: "aerospace-specialized",
     tags: ["World Bank", "System Architecture", "Hydrological Modeling", "Databases", "International"],
     image: "/img/Me-In-Ethiopia-480.jpg",
@@ -128,6 +131,7 @@ const entries: CareerEntry[] = [
     role: "QA Manager / Team Lead (Agile)",
     company: "ClickBank",
     location: "Broomfield, CO",
+    period: "2013–2017",
     domain: "cloud-ai-web",
     tags: ["E-Commerce", "High-Volume FinTech", "Agile QA", "PCI Compliance", "CI/CD"],
     image: "/img/Data-Center-numbers-480.jpg",
@@ -135,14 +139,14 @@ const entries: CareerEntry[] = [
     summary: "Led Agile QA teams managing high-volume payment processing, fraud prevention pipelines, and transactional e-commerce infrastructure.",
     contentTitle: "High-Throughput FinTech & Mission-Critical Transaction Quality",
     content: [
-      "Managed the Quality Assurance team at ClickBank, overseeing a multi-million dollar daily transactional e-commerce and affiliate marketing platform.",
+      "Managed the Quality Assurance team at ClickBank, overseeing quality for a high-volume e-commerce and affiliate marketing platform.",
       "Championed Agile testing methodologies, CI/CD pipeline integration, and automated regression testing across complex billing engines, payment gateways, and fraud detection algorithms.",
-      "Guaranteed strict PCI-DSS compliance, data security, and sub-second payment settlement under peak global traffic surges."
+      "Improved the performance and quality of the payment platform, with a focus on data security and PCI-DSS requirements."
     ],
     achievements: [
       "Transformed QA processes into a high-velocity automated Agile testing organization.",
-      "Reduced critical production bugs by over 60% through automated integration testing.",
-      "Maintained 99.99% payment transaction reliability across millions of global transactions."
+      "Improved product quality through automated integration testing.",
+      "Improved the performance and reliability of payment processing."
     ],
     featured: true
   },
@@ -156,6 +160,7 @@ const entries: CareerEntry[] = [
     coFounded: true,
     company: "Rebit Incorporated",
     location: "Longmont, CO",
+    period: "2007–2013",
     domain: "enterprise-storage",
     tags: ["Cloud Backup", "Continuous Data Protection", "Co-Founder", "Disaster Recovery"],
     image: "/img/Rebit-storage-480.jpg",
@@ -180,19 +185,20 @@ const entries: CareerEntry[] = [
     id: "06",
     slug: "benchmark",
     title: "Benchmark Tape Systems",
-    role: "Director IT / SCM, Co-Founder",
+    role: "Director IT / Software Configuration Management, Co-Founder",
     coFounded: true,
     company: "Benchmark Tape Systems",
     location: "Boulder, CO",
+    period: "2000–2004",
     domain: "enterprise-storage",
-    tags: ["DLT Tape", "Supply Chain", "SCM", "Manufacturing", "Enterprise Storage"],
+    tags: ["DLT Tape", "Software Configuration Management", "IT Leadership", "Manufacturing", "Enterprise Storage"],
     image: "/img/Storage-DLT-Tape-Drive-480.jpg",
     heroImage: "/img/Storage-Tape-Drive-Blue-Library-3096.jpg",
     summary: "Co-founded Benchmark Tape Systems to produce high-value DLT tape automation and backup drives for enterprise IT infrastructures.",
-    contentTitle: "Enterprise DLT Tape Automation & Global Supply Chain",
+    contentTitle: "Enterprise DLT Tape Automation & Software Configuration Management",
     content: [
       "Co-founded Benchmark Tape Systems, designing and manufacturing enterprise-class Digital Linear Tape (DLT) automation systems.",
-      "Led the global Supply Chain Management (SCM) systems and corporate IT architecture, integrating enterprise ERPs, automated robotic test cells, and international assembly lines.",
+      "Led Software Configuration Management (SCM) and corporate IT architecture, integrating enterprise ERPs, automated robotic test cells, and international assembly lines.",
       "Achieved industry-leading MTBF reliability ratings for tape drives operating continuously in global corporate data centers."
     ],
     achievements: [
@@ -211,6 +217,7 @@ const entries: CareerEntry[] = [
     coFounded: true,
     company: "DataSonix Incorporated",
     location: "Boulder, CO",
+    period: "1996–2000",
     domain: "enterprise-storage",
     tags: ["US Patent Holder", "Hardware Engineering", "Firmware", "Quality Assurance", "SCSI"],
     image: "/img/Hscott-Patent-Certificate-480-blurred.png",
@@ -244,6 +251,7 @@ const entries: CareerEntry[] = [
     role: "Sr. Engineer — Engineering Tools & Diagnostics",
     company: "StorageTek Incorporated",
     location: "Louisville, CO",
+    period: "1981–1996",
     domain: "enterprise-storage",
     tags: ["Robotic Tape Libraries", "Mainframe Storage", "Diagnostic Software", "SCSI/Fibre Channel"],
     image: "/img/StorageTek-Cimmaron-480.jpg",
@@ -252,7 +260,7 @@ const entries: CareerEntry[] = [
     contentTitle: "Mainframe-Scale Robotic Tape Silos & Automated Diagnostics",
     content: [
       "Engineered automated test software and diagnostic tools for StorageTek's world-renowned robotic tape libraries (such as the Nearline and Powderhorn silos).",
-      "These massive systems housed tens of thousands of tape cartridges retrieved by robotic arms in milliseconds for mainframe and enterprise servers worldwide.",
+      "These massive systems housed tens of thousands of tape cartridges quickly retrieved by robotic arms for mainframe and enterprise servers worldwide.",
       "Developed diagnostic routines, robotic calibration tooling, and data verification suites running over SCSI and Fibre Channel protocols."
     ],
     achievements: [
@@ -270,20 +278,22 @@ const entries: CareerEntry[] = [
     role: "Aerospace Power Design Engineer",
     company: "Technetics Incorporated",
     location: "Boulder, CO",
+    period: "1979–1981",
     domain: "aerospace-specialized",
-    tags: ["NASA Space Shuttle", "Nuclear Submarines", "Power Electronics", "Hardware Design", "Mil-Spec"],
+    tags: ["NASA Space Shuttle", "Nuclear Submarines", "Military Helicopters", "Power Electronics", "Hardware Design", "Mil-Spec"],
     image: "/img/Space-Shuttle-2-480.jpg",
     heroImage: "/img/Outer-Space-3096.jpg",
-    summary: "Designed military and aerospace power supplies deployed on the NASA Space Shuttle and United States Navy nuclear submarines.",
+    summary: "Designed military and aerospace power supplies used in the NASA Space Shuttle, US Navy nuclear submarines, military helicopters and weapon systems.",
     contentTitle: "Zero-Tolerance Power Systems for Space Exploration & Defense",
     content: [
-      "As an Aerospace Power Design Engineer at Technetics, I designed, analyzed, and qualified ultra-high-reliability switching power supplies for the NASA Space Shuttle and US Navy nuclear submarines.",
+      "As an Aerospace Power Design Engineer at Technetics, I designed, analyzed, and qualified ultra-high-reliability switching power supplies for the NASA Space Shuttle, US Navy nuclear submarines, military helicopters and weapon systems.",
       "Working within strict military (Mil-Spec) and space-flight standards, every component had to withstand extreme thermal fluctuations, radiation, high vibration, and electromagnetic interference.",
       "This intense hardware engineering background instilled in me the unwavering conviction that software, like aerospace hardware, must be architected with fault tolerance, redundancy, and zero-defect quality."
     ],
     achievements: [
-      "Engineered power conversion circuitry certified for NASA Space Shuttle payload operations.",
-      "Designed and qualified ultra-quiet DC-DC power supplies for naval nuclear submarine applications.",
+      "Designed power supplies for NASA Space Shuttle components.",
+      "Designed power supplies for radar and navigation controls on US Navy nuclear submarines.",
+      "Designed power supplies for military helicopters and weapon systems.",
       "Conducted worst-case circuit analysis, thermal stress testing, and MTBF reliability modeling."
     ]
   },
@@ -296,6 +306,7 @@ const entries: CareerEntry[] = [
     role: "Advisory Member, Strategic AI Certificate Program",
     company: "University of Colorado Colorado Springs",
     location: "Colorado Springs, CO",
+    period: "2024",
     domain: "cloud-ai-web",
     tags: ["AI Strategy", "Responsible AI", "Change Management", "UCCS", "Executive Education"],
     image: "/img/Hscott-UCCS-AI-Certificate-480.jpg",
@@ -322,15 +333,16 @@ const entries: CareerEntry[] = [
     role: "IT Consultant & Systems Architect",
     company: "TC Solutions",
     location: "Colorado Springs, CO",
+    period: "2017–2019",
     domain: "aerospace-specialized",
     tags: ["Olympic Athletes", "Performance Analytics", "Database Architecture", "Sports Science"],
     image: "/img/Tommy-Dantzler-Greco-Roman-Wrestler-480.jpg",
     heroImage: "/img/Greco-Roman-Coloseum-3096.jpg",
-    summary: "Consulted and built analytical athlete tracking systems supporting Olympic Greco-Roman wrestler Tommy Dantzler and elite athletic conditioning programs.",
+    summary: "Consulted and built analytical athlete tracking systems supporting Olympic Greco-Roman wrestler T.C. Dantzler and elite athletic conditioning programs.",
     contentTitle: "Elite Athletic Performance Analytics & System Architecture",
     content: [
       "Architected specialized performance tracking and physiological analysis databases for Olympic athletes and elite combat sports competitors.",
-      "Worked closely with USA Olympic Greco-Roman wrestler Tommy Dantzler to track training metrics, recovery curves, and opponent tendencies.",
+      "Worked closely with USA Olympic Greco-Roman wrestler T.C. Dantzler to track training metrics, recovery curves, and opponent tendencies.",
       "Transformed raw training logs into actionable insights, proving that meticulous data architecture optimizes human performance just as it optimizes software."
     ],
     achievements: [
@@ -425,7 +437,7 @@ const entries: CareerEntry[] = [
     id: "15",
     slug: "kgnu-radio",
     title: "KGNU 88.5 FM Community Radio",
-    role: "Program Director & Host (`Eclipse`)",
+    role: "Eclipse Program Director & Host",
     company: "KGNU 88.5 FM",
     location: "Boulder & Denver, CO",
     domain: "athletics-music-community",
@@ -435,7 +447,7 @@ const entries: CareerEntry[] = [
     summary: "Hosted and directed the acclaimed `Eclipse` music program on KGNU 88.5 FM, curating independent music, managing broadcast mixing consoles, and serving the Colorado community.",
     contentTitle: "Live On-Air Broadcasting, Audio Curation & Community Radio",
     content: [
-      "Served as Program Director and on-air broadcast host for `Eclipse` on KGNU 88.5 FM Boulder / Denver.",
+      "Served as Program Director and on-air host of the `Eclipse` music program on KGNU 88.5 FM Boulder / Denver.",
       "Managed live broadcast boards, studio routing, live musician interviews, and community pledge drives.",
       "Celebrated diverse musical styles, uplifting independent musicians and connecting community members through the power of public radio."
     ],
