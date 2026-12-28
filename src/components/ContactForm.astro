@@ -26,12 +26,12 @@ import { profile } from '../data/profile';
       })
       .then(async res => {
         const ct = res.headers.get('content-type') || '';
-        if (ct.includes('turbo-stream') && window.Turbo) {
+        if (res.ok && ct.includes('turbo-stream') && window.Turbo) {
           const html = await res.text();
           window.Turbo.renderStreamMessage(html);
         } else {
           const data = await res.json();
-          if (data.success) {
+          if (res.ok && data.success) {
             document.getElementById('contact-form-frame').innerHTML = `
               <div class='glass-card bg-emerald-950/40 border-emerald-500/50 p-8 rounded-2xl text-center space-y-4 animate-slide-in'>
                 <div class='w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center font-bold text-xl'>✓</div>
@@ -40,7 +40,7 @@ import { profile } from '../data/profile';
               </div>
             `;
           } else {
-            alert(data.error || 'Failed to submit form.');
+            alert(data.error || 'Failed to submit form. Please email ' + form.dataset.publicEmail + ' directly.');
             btn.disabled = false;
             btn.innerHTML = originalText;
           }
@@ -55,6 +55,11 @@ import { profile } from '../data/profile';
     "
   >
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <!-- Honeypot field (hidden from humans; traps spam bots) -->
+      <div class="hidden" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
       <!-- Name -->
       <div>
         <label for="name" class="block text-xs font-mono font-semibold text-mono-300 mb-1.5">

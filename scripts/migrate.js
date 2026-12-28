@@ -1,9 +1,13 @@
 import pg from 'pg';
 import fs from 'fs';
 import path from 'path';
-import dotenv from 'dotenv';
 
-dotenv.config();
+// Load local .env if present (Node 22+ native support; no dotenv dependency required)
+try {
+  process.loadEnvFile?.();
+} catch {
+  // Ignore when .env is absent (e.g., Coolify / Docker runtime env vars)
+}
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -12,22 +16,71 @@ if (!connectionString) {
   process.exit(0);
 }
 
+const pkgPath = path.join(process.cwd(), 'package.json');
+const appVersion = JSON.parse(fs.readFileSync(pkgPath, 'utf8')).version || '0.0.0';
+
+const useSsl =
+  process.env.DATABASE_SSL === 'true' ||
+  /[?&]sslmode=(require|verify-ca|verify-full)/i.test(connectionString);
+
 const client = new pg.Client({
   connectionString,
-  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : undefined,
+  ssl: useSsl ? { rejectUnauthorized: false } : undefined,
 });
 
 async function run() {
   try {
     await client.connect();
-    console.log('Connected to PostgreSQL database.');
+    console.log(`Connected to PostgreSQL (app v${appVersion}).`);
 
-    const sqlPath = path.join(process.cwd(), 'db/migrations/01-schema.sql');
-    const sql = fs.readFileSync(sqlPath, 'utf8');
+    // Ensure lockstep migration tracking table exists
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS schema_migrations (
+        filename TEXT PRIMARY KEY,
+        app_version VARCHAR(32) NOT NULL,
+        applied_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
 
-    console.log('Applying migration 01-schema.sql...');
-    await client.query(sql);
-    console.log('Migration applied successfully.');
+    const appliedRes = await client.query('SELECT filename FROM schema_migrations');
+    const applied = new Set(appliedRes.rows.map((row) => row.filename));
+
+    const migrationsDir = path.join(process.cwd(), 'db/migrations');
+    const files = fs
+      .readdirSync(migrationsDir)
+      .filter((f) => f.endsWith('.sql'))
+      .sort();
+
+    let appliedCount = 0;
+
+    for (const file of files) {
+      if (applied.has(file)) {
+        continue;
+      }
+
+      const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
+      console.log(`Applying migration ${file} (v${appVersion})...`);
+
+      await client.query('BEGIN');
+      try {
+        await client.query(sql);
+        await client.query(
+          'INSERT INTO schema_migrations (filename, app_version) VALUES ($1, $2)',
+          [file, appVersion]
+        );
+        await client.query('COMMIT');
+        appliedCount++;
+      } catch (migrationErr) {
+        await client.query('ROLLBACK');
+        throw migrationErr;
+      }
+    }
+
+    if (appliedCount === 0) {
+      console.log('Database schema is already up to date.');
+    } else {
+      console.log(`Applied ${appliedCount} new migration(s) successfully.`);
+    }
   } catch (err) {
     console.error('Migration error:', err);
     process.exit(1);
