@@ -199,7 +199,7 @@ const entries: CareerEntry[] = [
     content: [
       "Co-founded Benchmark Tape Systems, designing and manufacturing enterprise-class Digital Linear Tape (DLT) automation systems.",
       "Led Software Configuration Management (SCM) and corporate IT architecture, integrating enterprise ERPs, automated robotic test cells, and international assembly lines.",
-      "Achieved industry-leading MTBF reliability ratings for tape drives operating continuously in global corporate data centers."
+      "Helped bring reliable tape drives to market at a much lower cost than comparable products."
     ],
     achievements: [
       "Architected end-to-end IT and ERP data systems connecting US engineering with offshore manufacturing.",
@@ -373,7 +373,7 @@ const entries: CareerEntry[] = [
       "Beyond strategy, I specialized as a Goaltender Coach, teaching the psychological resilience, technical positioning, and emotional composure required to excel under extreme pressure."
     ],
     achievements: [
-      "International Silver Stick Championship Head / Assistant Coach.",
+      "Coached an International Silver Stick Championship team.",
       "Colorado State Championship & Golden High School Championship Title Winner.",
       "Coached CU Women's Ice Hockey program to the National Tournament.",
       "Mentored hundreds of young athletes into collegiate players and disciplined leaders."
@@ -396,11 +396,11 @@ const entries: CareerEntry[] = [
     contentTitle: "There is no Future, There is no Past, I am here to make This Moment last",
     content: [
       "Goalies are modern-day gladiators. Their mask and gear afford them the last bastion of personalization in a team sport. They do not score goals, but they decide games.",
-      "To demystify the position for coaches, players, and goalies alike, I formulated the STOPPER framework: Skills, Talent, Opportunities, Physical presence, Psychological presence, Experience, and Resources.",
+      "To demystify the position for coaches, players, and goalies alike, I developed the STOPPER framework in my USA Hockey Level 5 Master Coach thesis: Skills, Talent, Opportunities, Physical presence, Psychological presence, Experience, and Resources.",
       "A great goalie thrives on pressure, commands the crease with calm focus, and understands that while the puck passes five players before the net, the goalie is the ultimate backstop."
     ],
     achievements: [
-      "Formulated and published the STOPPER analytical framework for goaltender evaluation.",
+      "Developed the STOPPER framework for goaltender evaluation as sections of my USA Hockey Level 5 Master Coach thesis.",
       "Active veteran goaltender anchoring teams with passion, composure, and camaraderie.",
       "Trained elite male and female goaltenders to collegiate and junior levels."
     ]
