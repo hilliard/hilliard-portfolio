@@ -19,7 +19,7 @@ const { cert } = Astro.props;
 >
   <div>
     <!-- Certificate Image Preview -->
-    <a href={`/certifications/${cert.slug}`} class="block relative aspect-[16/10] overflow-hidden bg-mono-900 border-b border-mono-800/80">
+    <a href={cert.path} class="block relative aspect-[16/10] overflow-hidden bg-mono-900 border-b border-mono-800/80">
       <img
         src={cert.image}
         alt={cert.title}
@@ -47,7 +47,7 @@ const { cert } = Astro.props;
     <!-- Card Body -->
     <div class="p-5">
       <h3 class="text-base font-bold text-mono-50 font-mono tracking-tight group-hover:text-accent transition-colors line-clamp-2">
-        <a href={`/certifications/${cert.slug}`}>
+        <a href={cert.path}>
           {cert.title}
         </a>
       </h3>
@@ -82,7 +82,7 @@ const { cert } = Astro.props;
   <!-- Card Action Footer -->
   <div class="p-5 pt-0 mt-2 flex items-center justify-between gap-3 text-xs font-mono">
     <a
-      href={`/certifications/${cert.slug}`}
+      href={cert.path}
       class="text-accent hover:text-gold-300 font-semibold flex items-center gap-1.5 group-hover:translate-x-1 transition-transform"
     >
       <span>Full Syllabus & Details</span>

@@ -1,20 +1,20 @@
 ---
 // src/pages/portfolio/[slug].astro
 import { careerItems } from '../../data/career';
-import { certifications } from '../../data/certifications';
+import { certifications, findCertification } from '../../data/certifications';
 
 const { slug } = Astro.params;
 
 // Check if slug matches career item
 const matchingWork = careerItems.find((j) => j.slug === slug || slug?.includes(j.slug));
 if (matchingWork) {
-  return Astro.redirect(`/work/${matchingWork.slug}`);
+  return Astro.redirect(matchingWork.path);
 }
 
 // Check if slug matches cert
-const matchingCert = certifications.find((c) => c.slug === slug || slug?.includes(c.slug));
+const matchingCert = findCertification(slug)?.entry ?? certifications.find((c) => slug?.includes(c.slug));
 if (matchingCert) {
-  return Astro.redirect(`/certifications/${matchingCert.slug}`);
+  return Astro.redirect(matchingCert.path);
 }
 
 // Default to work directory

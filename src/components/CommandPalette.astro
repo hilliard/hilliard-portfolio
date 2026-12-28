@@ -5,8 +5,8 @@ import { careerItems } from '../data/career';
 
 const quickLinks = [
   { title: 'Home', category: 'Navigation', url: '/', keywords: 'home start top landing' },
-  { title: 'Recent Certifications (49+)', category: 'Navigation', url: '/certifications', keywords: 'recent certificates degrees scrimba uccs ai react typescript' },
-  { title: 'Career & Work Experience (19+)', category: 'Navigation', url: '/work', keywords: 'portfolio work history experience storagetek datasonix sketchup' },
+  { title: `Recent Certifications (${certifications.length})`, category: 'Navigation', url: '/certifications', keywords: 'recent certificates degrees scrimba uccs ai react typescript' },
+  { title: `Career & Work Experience (${careerItems.length})`, category: 'Navigation', url: '/work', keywords: 'portfolio work history experience storagetek datasonix sketchup' },
   { title: 'Engineering & STOPPER Philosophy', category: 'Navigation', url: '/philosophy', keywords: 'hardware software bridge goalie hockey music stopper' },
   { title: 'Resume Replacement', category: 'Navigation', url: '/resume', keywords: 'cv resume print pdf export qualifications' },
   { title: 'Contact & Inquiry', category: 'Navigation', url: '/contact', keywords: 'email message hire consult talk' },
@@ -80,7 +80,7 @@ const quickLinks = [
       </div>
       {certifications.map((cert) => (
         <a
-          href={`/certifications/${cert.slug}`}
+          href={cert.path}
           data-command-palette-target="item"
           data-title={cert.title}
           data-category={cert.categoryLabel}
@@ -108,7 +108,7 @@ const quickLinks = [
       </div>
       {careerItems.map((job) => (
         <a
-          href={`/work/${job.slug}`}
+          href={job.path}
           data-command-palette-target="item"
           data-title={`${job.company} ${job.role} ${job.title}`}
           data-category={job.domainLabel}

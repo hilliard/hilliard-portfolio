@@ -13,7 +13,7 @@
     "preview": "astro preview --host 0.0.0.0 --port 4321",
     "astro": "astro",
     "check": "astro sync && tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/profile.test.ts",
+    "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
     "db:migrate": "node scripts/migrate.js"
   },
   "dependencies": {

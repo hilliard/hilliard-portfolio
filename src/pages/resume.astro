@@ -2,6 +2,7 @@
 // src/pages/resume.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { careerItems, coFoundedJobs, patents } from '../data/career';
+import { certifications, certificationYears } from '../data/certifications';
 import { profile } from '../data/profile';
 ---
 
@@ -69,7 +70,7 @@ import { profile } from '../data/profile';
           EXECUTIVE SUMMARY
         </h2>
         <p class="text-sm text-mono-200 leading-relaxed font-sans">
-          Visionary multi-disciplinary engineer with {profile.yearsExperience} years of experience architecting high-reliability systems from the silicon level to modern cloud platforms and artificial intelligence. Co-founder of {coFoundedJobs.length} successful technology ventures and granted a United States Patent for innovative automated storage mechanisms. Proven leadership spanning aerospace power design for the NASA Space Shuttle, robotic enterprise tape systems (StorageTek), large-scale transactional e-commerce (ClickBank), developer extensibility platforms (SketchUp/Trimble), and international hydrological decision support systems (World Bank).
+          Visionary multi-disciplinary engineer with {profile.yearsExperience} years of experience architecting high-reliability systems from the silicon level to modern cloud platforms and artificial intelligence. Co-founder of {coFoundedJobs.length} successful technology ventures and granted a United States Patent for non-intrusive hard disk replication. Proven leadership spanning aerospace power design for the NASA Space Shuttle, robotic enterprise tape systems (StorageTek), large-scale transactional e-commerce (ClickBank), developer extensibility platforms (SketchUp/Trimble), and international hydrological decision support systems (World Bank).
         </p>
       </section>
 
@@ -140,7 +141,7 @@ import { profile } from '../data/profile';
         <div class="space-y-2 text-xs font-mono text-mono-300">
           {patents.map((patent) => (
             <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-              <span class="font-bold text-mono-100">United States Patent ({patent.year})</span> — {patent.title} ({patent.job.company}).
+              <span class="font-bold text-mono-100">United States Patent {patent.number} ({patent.year})</span> — {patent.title} ({patent.job.company}).
             </div>
           ))}
           {profile.credentials.map(({ title, detail }) => (
@@ -149,7 +150,7 @@ import { profile } from '../data/profile';
             </div>
           ))}
           <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <span class="font-bold text-mono-100">49+ Recent Software & AI Certifications (Acquired in Last 2 Years)</span> — Fullstack, TypeScript, Astro, Next.js, Model Context Protocol (MCP), AI Agents.
+            <span class="font-bold text-mono-100">{certifications.length} Recent Software & AI Certifications (Earned {certificationYears})</span> — Fullstack, TypeScript, Astro, Next.js, Model Context Protocol (MCP), AI Agents.
           </div>
         </div>
       </section>

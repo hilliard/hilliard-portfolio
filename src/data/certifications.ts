@@ -1,10 +1,22 @@
-export interface Certification {
+import { findWithNeighbours } from './collection.ts';
+
+export const certificationCategories = [
+  { id: 'all', label: 'All Recent Certifications' },
+  { id: 'ai-ml', label: 'AI & Machine Learning' },
+  { id: 'fullstack', label: 'Fullstack & Frameworks' },
+  { id: 'frontend', label: 'Frontend & UI' },
+  { id: 'backend', label: 'Backend & Cloud' },
+  { id: 'languages-tools', label: 'Languages & Tools' },
+] as const;
+
+interface CertificationEntry {
   id: string;
   slug: string;
   title: string;
   provider: string;
-  category: 'ai-ml' | 'fullstack' | 'frontend' | 'backend' | 'languages-tools';
-  categoryLabel: string;
+  /** Completion date printed on the certificate, as YYYY-MM-DD. */
+  completed: string;
+  category: Exclude<(typeof certificationCategories)[number]['id'], 'all'>;
   tags: string[];
   image: string;
   secondaryImage?: string;
@@ -12,17 +24,20 @@ export interface Certification {
   summary: string;
   descriptions: string[];
   skills: string[];
+  /** Featured certifications all appear on the home page. */
   featured?: boolean;
 }
 
-export const certifications: Certification[] = [
+// To add a certification, add an entry here. Order here is display order;
+// counts, years, labels and links are all worked out below.
+const entries: CertificationEntry[] = [
   {
     "id": "01",
     "slug": "the-fullstack-developer-path",
     "title": "The Fullstack Developer Path",
     "provider": "Scrimba",
+    "completed": "2025-07-26",
     "category": "fullstack",
-    "categoryLabel": "Fullstack & Frameworks",
     "tags": [
       "Fullstack"
     ],
@@ -53,8 +68,8 @@ export const certifications: Certification[] = [
     "slug": "the-front-end-developer-career-path",
     "title": "The Front-End Developer Career Path",
     "provider": "Scrimba",
+    "completed": "2025-04-21",
     "category": "fullstack",
-    "categoryLabel": "Fullstack & Frameworks",
     "tags": [
       "Fullstack"
     ],
@@ -85,8 +100,8 @@ export const certifications: Certification[] = [
     "slug": "the-ai-engineering-path",
     "title": "The AI Engineering Path",
     "provider": "Scrimba",
+    "completed": "2025-05-08",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "AI Agents"
@@ -114,12 +129,39 @@ export const certifications: Certification[] = [
     "featured": true
   },
   {
+    "id": "50",
+    "slug": "uccs-strategic-ai-program",
+    "title": "Strategic Artificial Intelligence Program",
+    "provider": "UCCS Executive Education",
+    "completed": "2024-08-28",
+    "category": "ai-ml",
+    "tags": [
+      "AI / ML",
+      "UCCS"
+    ],
+    "image": "/img/Certificates/images/UCCS-AI-Certificate.zdoc(Hilliard-M.-Scott).jpg",
+    "secondaryImage": "/img/UCCS-building-480.jpg",
+    "pdf": "/img/Certificates/pdfs/UCCS-AI-Certificate.zdoc(Hilliard-M.-Scott).pdf",
+    "summary": "University of Colorado Colorado Springs Executive Education program covering neural network architectures, machine learning algorithms, and real-world AI system design.",
+    "descriptions": [
+      "Completed the Strategic Artificial Intelligence Program through UCCS Executive Education, and was recognized as an Advisory Member of the certificate program."
+    ],
+    "skills": [
+      "Neural network architectures",
+      "Machine learning algorithms",
+      "Natural language processing",
+      "Reinforcement learning",
+      "AI system design"
+    ],
+    "featured": true
+  },
+  {
     "id": "04",
     "slug": "intro-to-astro",
     "title": "Intro to Astro",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "fullstack",
-    "categoryLabel": "Fullstack & Frameworks",
     "tags": [
       "Fullstack",
       "Astro"
@@ -151,8 +193,8 @@ export const certifications: Certification[] = [
     "slug": "intro-to-model-context-protocol-mcp",
     "title": "Intro to Model Context Protocol MCP",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "MCP"
@@ -182,10 +224,10 @@ export const certifications: Certification[] = [
   {
     "id": "06",
     "slug": "learn-ai-agents",
-    "title": "LearnAI Agents",
+    "title": "Learn AI Agents",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "AI Agents"
@@ -217,8 +259,8 @@ export const certifications: Certification[] = [
     "slug": "build-dev-portfolio",
     "title": "Build And Deploy Your Portfolio",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "fullstack",
-    "categoryLabel": "Fullstack & Frameworks",
     "tags": [
       "Fullstack"
     ],
@@ -248,8 +290,8 @@ export const certifications: Certification[] = [
     "slug": "build-multipage-website",
     "title": "Build Multipage Website",
     "provider": "Scrimba",
+    "completed": "2025-05-30",
     "category": "fullstack",
-    "categoryLabel": "Fullstack & Frameworks",
     "tags": [
       "Fullstack"
     ],
@@ -289,10 +331,10 @@ export const certifications: Certification[] = [
   {
     "id": "09",
     "slug": "build-react-project-build-a-movie-search-project",
-    "title": "build-react-project-build-a-movie-search-project-desc.html",
+    "title": "Build a React Project: Movie Search App",
     "provider": "Scrimba",
+    "completed": "2024-10-08",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend",
       "React"
@@ -322,10 +364,10 @@ export const certifications: Certification[] = [
   {
     "id": "10",
     "slug": "build-reusable-react-components",
-    "title": "build-reusable-react-components-desc.html",
+    "title": "Build Reusable React Components",
     "provider": "Scrimba",
+    "completed": "2025-05-19",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend",
       "React"
@@ -355,10 +397,10 @@ export const certifications: Certification[] = [
   {
     "id": "11",
     "slug": "build-websites-with-figma-html-css-and-javascript",
-    "title": "build-websites-with-figma-html-css-and-javascript-desc.html",
+    "title": "Build Websites with Figma, HTML, and CSS",
     "provider": "Scrimba",
+    "completed": "2025-04-21",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend"
     ],
@@ -389,8 +431,8 @@ export const certifications: Certification[] = [
     "slug": "deploy-ai-apps-with-cloudflare",
     "title": "Deploy AI apps with Cloudflare",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "AI Agents"
@@ -420,10 +462,10 @@ export const certifications: Certification[] = [
   {
     "id": "13",
     "slug": "flexbox-learn-css-flexbox",
-    "title": "Flexbox Learn CSS Flexbox",
+    "title": "Learn Flexbox",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend"
     ],
@@ -454,8 +496,8 @@ export const certifications: Certification[] = [
     "slug": "front-end-developer-interview-tips",
     "title": "Front-End Developer Interview Tips",
     "provider": "Scrimba",
+    "completed": "2025-04-16",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs"
     ],
@@ -484,10 +526,10 @@ export const certifications: Certification[] = [
   {
     "id": "15",
     "slug": "intro-mistral-ai",
-    "title": "Intrto Mistral AI and Scrimba",
+    "title": "Intro to Mistral AI",
     "provider": "Scrimba",
+    "completed": "2025-08-27",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "AI Agents"
@@ -519,8 +561,8 @@ export const certifications: Certification[] = [
     "slug": "intro-to-ai-engineering",
     "title": "Intro to AI Engineering",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "AI Agents"
@@ -552,8 +594,8 @@ export const certifications: Certification[] = [
     "slug": "intro-to-claude-ai",
     "title": "Intro to Claude AI",
     "provider": "Scrimba",
+    "completed": "2024-10-07",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "AI Agents"
@@ -585,8 +627,8 @@ export const certifications: Certification[] = [
     "slug": "intro-to-dall-e",
     "title": "Intro to Dall-E",
     "provider": "Scrimba",
+    "completed": "2025-08-28",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML"
     ],
@@ -617,8 +659,8 @@ export const certifications: Certification[] = [
     "slug": "intro-to-nestjs",
     "title": "Intro to NestJS",
     "provider": "Scrimba",
+    "completed": "2025-10-30",
     "category": "backend",
-    "categoryLabel": "Backend, Cloud & Databases",
     "tags": [
       "Backend & APIs"
     ],
@@ -649,8 +691,8 @@ export const certifications: Certification[] = [
     "slug": "intro-to-supabase",
     "title": "Intro to Supabase",
     "provider": "Scrimba",
+    "completed": "2025-05-18",
     "category": "backend",
-    "categoryLabel": "Backend, Cloud & Databases",
     "tags": [
       "Backend & APIs",
       "Supabase"
@@ -682,8 +724,8 @@ export const certifications: Certification[] = [
     "slug": "intro-to-typescript",
     "title": "Intro to TypeScript",
     "provider": "Scrimba",
+    "completed": "2025-09-17",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs",
       "TypeScript"
@@ -715,8 +757,8 @@ export const certifications: Certification[] = [
     "slug": "intro-to-vite",
     "title": "Intro to Vite",
     "provider": "Scrimba",
+    "completed": "2025-04-21",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs"
     ],
@@ -747,8 +789,8 @@ export const certifications: Certification[] = [
     "slug": "introduction-to-es6-plus",
     "title": "Introduction to ES6+",
     "provider": "Scrimba",
+    "completed": "2025-09-12",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs"
     ],
@@ -779,8 +821,8 @@ export const certifications: Certification[] = [
     "slug": "learn-advanced-react",
     "title": "Learn Advanced React",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend",
       "React"
@@ -812,8 +854,8 @@ export const certifications: Certification[] = [
     "slug": "learn-basic-javascript",
     "title": "Learn Basic JavaScript",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs"
     ],
@@ -844,8 +886,8 @@ export const certifications: Certification[] = [
     "slug": "learn-context-engineering",
     "title": "Learn Context Engineering",
     "provider": "Scrimba",
+    "completed": "2026-01-15",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML"
     ],
@@ -876,8 +918,8 @@ export const certifications: Certification[] = [
     "slug": "learn-d3.js",
     "title": "Learn D3.js",
     "provider": "Scrimba",
+    "completed": "2025-09-04",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs",
       "D3.js"
@@ -909,8 +951,8 @@ export const certifications: Certification[] = [
     "slug": "learn-express.js",
     "title": "Learn Express.js",
     "provider": "Scrimba",
+    "completed": "2025-05-14",
     "category": "backend",
-    "categoryLabel": "Backend, Cloud & Databases",
     "tags": [
       "Backend & APIs",
       "Node.js"
@@ -942,8 +984,8 @@ export const certifications: Certification[] = [
     "slug": "learn-firebase",
     "title": "Learn Firebase",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "backend",
-    "categoryLabel": "Backend, Cloud & Databases",
     "tags": [
       "Backend & APIs",
       "Firebase"
@@ -975,8 +1017,8 @@ export const certifications: Certification[] = [
     "slug": "learn-interactive-react",
     "title": "Learn Interactive React",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend",
       "React"
@@ -1008,8 +1050,8 @@ export const certifications: Certification[] = [
     "slug": "learn-javascript",
     "title": "Learn JavaScript",
     "provider": "Scrimba",
+    "completed": "2025-04-25",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs"
     ],
@@ -1040,8 +1082,8 @@ export const certifications: Certification[] = [
     "slug": "learn-markdown",
     "title": "Learn Markdown",
     "provider": "Scrimba",
+    "completed": "2026-01-13",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs"
     ],
@@ -1072,8 +1114,8 @@ export const certifications: Certification[] = [
     "slug": "learn-modern-javascript",
     "title": "Learn Modern JavaScript",
     "provider": "Scrimba",
+    "completed": "2025-09-15",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs"
     ],
@@ -1104,8 +1146,8 @@ export const certifications: Certification[] = [
     "slug": "learn-next.js",
     "title": "Learn Next.js",
     "provider": "Scrimba",
+    "completed": "2025-05-13",
     "category": "fullstack",
-    "categoryLabel": "Fullstack & Frameworks",
     "tags": [
       "Fullstack",
       "Next.js"
@@ -1137,8 +1179,8 @@ export const certifications: Certification[] = [
     "slug": "learn-node.js",
     "title": "Learn Node.js",
     "provider": "Scrimba",
+    "completed": "2025-05-11",
     "category": "backend",
-    "categoryLabel": "Backend, Cloud & Databases",
     "tags": [
       "Backend & APIs",
       "Node.js"
@@ -1170,8 +1212,8 @@ export const certifications: Certification[] = [
     "slug": "learn-rag",
     "title": "Learn RAG",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML"
     ],
@@ -1202,8 +1244,8 @@ export const certifications: Certification[] = [
     "slug": "learn-react-hooks-by-building-tic-tac-toe",
     "title": "Learn React Hooks by building Tic Tac Toe",
     "provider": "Scrimba",
+    "completed": "2025-09-10",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend",
       "React"
@@ -1235,8 +1277,8 @@ export const certifications: Certification[] = [
     "slug": "learn-react-styled-components",
     "title": "Learn React Styled Components",
     "provider": "Scrimba",
+    "completed": "2025-09-04",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend",
       "React"
@@ -1268,8 +1310,8 @@ export const certifications: Certification[] = [
     "slug": "learn-svelte-js",
     "title": "Learn Svelte JS",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend",
       "Svelte"
@@ -1301,8 +1343,8 @@ export const certifications: Certification[] = [
     "slug": "learn-tailwind-css",
     "title": "Learn Tailwind CSS",
     "provider": "Scrimba",
+    "completed": "2025-06-17",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "AI Agents",
@@ -1335,8 +1377,8 @@ export const certifications: Certification[] = [
     "slug": "learn-to-build-a-mobile-app-with-firebase",
     "title": "Learn To Build A Mobile App with Firebase",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "fullstack",
-    "categoryLabel": "Fullstack & Frameworks",
     "tags": [
       "Fullstack",
       "Firebase"
@@ -1368,8 +1410,8 @@ export const certifications: Certification[] = [
     "slug": "learn-to-code-with-ai",
     "title": "Learn to Code with AI",
     "provider": "Scrimba",
+    "completed": "2025-09-01",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "AI Agents"
@@ -1401,8 +1443,8 @@ export const certifications: Certification[] = [
     "slug": "learn-typescript",
     "title": "Learn TypeScript",
     "provider": "Scrimba",
+    "completed": "2025-09-17",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs",
       "TypeScript"
@@ -1434,8 +1476,8 @@ export const certifications: Certification[] = [
     "slug": "learn-ui-design",
     "title": "Learn UI Design",
     "provider": "Scrimba",
+    "completed": "2025-06-05",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend"
     ],
@@ -1466,8 +1508,8 @@ export const certifications: Certification[] = [
     "slug": "learn-unit-testing",
     "title": "Learn Unit Testing",
     "provider": "Scrimba",
+    "completed": "2025-08-28",
     "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
     "tags": [
       "Tools & Langs",
       "Unit Testing"
@@ -1499,8 +1541,8 @@ export const certifications: Certification[] = [
     "slug": "learn-vue",
     "title": "Learn Vue",
     "provider": "Scrimba",
+    "completed": "2025-10-17",
     "category": "frontend",
-    "categoryLabel": "Frontend & UI Engineering",
     "tags": [
       "Frontend",
       "Vue"
@@ -1528,44 +1570,12 @@ export const certifications: Certification[] = [
     "featured": false
   },
   {
-    "id": "47",
-    "slug": "learnmarkdown",
-    "title": "LearnMarkdown",
-    "provider": "Scrimba",
-    "category": "languages-tools",
-    "categoryLabel": "Languages & Developer Tools",
-    "tags": [
-      "Tools & Langs"
-    ],
-    "image": "/img/Certificates/images/Learn-Markdown-certificate.jpg",
-    "secondaryImage": "/img/reflections/markdown_ref.jpg",
-    "pdf": "/img/Certificates/pdfs/Learn-Markdown-certificate.pdf",
-    "summary": "Master Markdown syntax and become proficient at writing documentation and content. This course covers all Markdown formatting, from basic text styling to complex tables and code blocks. Learn how Markdown is used across GitHub, blogs, and technical writing.",
-    "descriptions": [
-      "Master Markdown syntax and become proficient at writing documentation and content. This course covers all Markdown formatting, from basic text styling to complex tables and code blocks. Learn how Markdown is used across GitHub, blogs, and technical writing.",
-      "Learn the essential skill of Markdown writing and create professional documentation and content."
-    ],
-    "skills": [
-      "Markdown basics",
-      "Text formatting",
-      "Headings and structure",
-      "Lists and nesting",
-      "Code blocks",
-      "Links and images",
-      "Tables and alignment",
-      "Blockquotes",
-      "GitHub flavored Markdown",
-      "Writing documentation"
-    ],
-    "featured": false
-  },
-  {
     "id": "48",
     "slug": "openai-s-assistants-api",
     "title": "OpenAI's Assistants API",
     "provider": "Scrimba",
+    "completed": "2025-09-10",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML",
       "AI Agents"
@@ -1597,8 +1607,8 @@ export const certifications: Certification[] = [
     "slug": "prompt-engineering-for-web-developers",
     "title": "Prompt Engineering For Web Developers",
     "provider": "Scrimba",
+    "completed": "2025-09-03",
     "category": "ai-ml",
-    "categoryLabel": "AI & Machine Learning",
     "tags": [
       "AI / ML"
     ],
@@ -1626,11 +1636,26 @@ export const certifications: Certification[] = [
   }
 ];
 
-export const certificationCategories = [
-  { id: 'all', label: 'All Recent Certifications' },
-  { id: 'ai-ml', label: 'AI & Machine Learning' },
-  { id: 'fullstack', label: 'Fullstack & Frameworks' },
-  { id: 'frontend', label: 'Frontend & UI' },
-  { id: 'backend', label: 'Backend & Cloud' },
-  { id: 'languages-tools', label: 'Languages & Tools' },
-];
+export type Certification = CertificationEntry & { categoryLabel: string; path: string };
+
+export const certifications: Certification[] = entries.map((entry) => ({
+  ...entry,
+  categoryLabel: certificationCategories.find((category) => category.id === entry.category)!.label,
+  path: `/certifications/${entry.slug}`,
+}));
+
+export const featuredCertifications = certifications.filter((cert) => cert.featured);
+
+const years = certifications.map((cert) => cert.completed.slice(0, 4)).sort();
+
+/** The span of completion years, e.g. "2024–2026". */
+export const certificationYears = [...new Set([years[0], years[years.length - 1]])].join('–');
+
+// Addresses of removed entries, so existing links still land somewhere useful.
+const retiredSlugs: Record<string, string> = {
+  learnmarkdown: 'learn-markdown',
+};
+
+export function findCertification(slug: string | undefined) {
+  return findWithNeighbours(certifications, retiredSlugs[slug ?? ''] ?? slug);
+}

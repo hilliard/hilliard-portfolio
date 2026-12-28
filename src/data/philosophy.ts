@@ -15,7 +15,7 @@ export const engineeringPrinciples: PhilosophyPrinciple[] = [
     subtitle: "From the Metal to the Cloud",
     icon: "hardware",
     quote: "Software without hardware is a daydream; hardware without software is a paperweight.",
-    description: "My foundational training as a hardware engineer (designing switching power supplies for the NASA Space Shuttle and naval nuclear submarines, building tape drive mechanisms for US patents) gives me a fundamental understanding of physical constraints, timing, memory, and thermodynamics. When I design software architectures, I see the electricity moving through silicon.",
+    description: "My foundational training as a hardware engineer (designing switching power supplies for the NASA Space Shuttle and naval nuclear submarines, co-founding a digital tape drive company) gives me a fundamental understanding of physical constraints, timing, memory, and thermodynamics. When I design software architectures, I see the electricity moving through silicon.",
     bullets: [
       "Understand physical limits: I/O bottlenecks, network latency, CPU cache lines, and thermal throttling.",
       "Zero-defect mindset: Inherited from aerospace standards where bugs cannot be patched in orbit.",
@@ -66,7 +66,3 @@ export const engineeringPrinciples: PhilosophyPrinciple[] = [
     ]
   }
 ];
-
-export const bioStats = {
-  certificationsCount: "49+ Recent"
-};

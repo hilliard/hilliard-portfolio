@@ -1,18 +1,21 @@
 ---
 // src/pages/certifications/[slug].astro
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { certifications } from '../../data/certifications';
+import { certifications, findCertification } from '../../data/certifications';
 
 const { slug } = Astro.params;
-const certIndex = certifications.findIndex((c) => c.slug === slug);
+const found = findCertification(slug);
 
-if (certIndex === -1) {
+if (!found) {
   return Astro.redirect('/certifications');
 }
 
-const cert = certifications[certIndex];
-const prevCert = certIndex > 0 ? certifications[certIndex - 1] : certifications[certifications.length - 1];
-const nextCert = certIndex < certifications.length - 1 ? certifications[certIndex + 1] : certifications[0];
+const { entry: cert, previous: prevCert, next: nextCert } = found;
+
+if (cert.slug !== slug) {
+  return Astro.redirect(cert.path, 301);
+}
+const completed = new Date(cert.completed).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
 <BaseLayout
@@ -36,7 +39,7 @@ const nextCert = certIndex < certifications.length - 1 ? certifications[certInde
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-mono-900 hover:bg-mono-800 text-mono-300 hover:text-mono-100 border border-mono-800 transition-all"
       >
         <span>←</span>
-        <span>Back to All 49 Recent Certs</span>
+        <span>Back to All {certifications.length} Recent Certs</span>
       </a>
     </div>
 
@@ -51,7 +54,7 @@ const nextCert = certIndex < certifications.length - 1 ? certifications[certInde
             {cert.categoryLabel}
           </span>
           <span class="px-2.5 py-1 rounded text-xs font-mono font-semibold bg-mono-900 text-mono-300 border border-mono-800">
-            Recent Credential (Last 2 Years)
+            Completed {completed}
           </span>
         </div>
 
@@ -180,7 +183,7 @@ const nextCert = certIndex < certifications.length - 1 ? certifications[certInde
     <!-- Next / Prev Pagination -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-mono-800">
       <a
-        href={`/certifications/${prevCert.slug}`}
+        href={prevCert.path}
         class="glass-card p-4 rounded-xl hover:border-accent transition-all group flex flex-col justify-between"
       >
         <span class="text-[10px] font-mono text-mono-400">← PREVIOUS CERTIFICATE</span>
@@ -190,7 +193,7 @@ const nextCert = certIndex < certifications.length - 1 ? certifications[certInde
       </a>
 
       <a
-        href={`/certifications/${nextCert.slug}`}
+        href={nextCert.path}
         class="glass-card p-4 rounded-xl hover:border-accent transition-all group flex flex-col justify-between text-left sm:text-right"
       >
         <span class="text-[10px] font-mono text-mono-400">NEXT CERTIFICATE →</span>

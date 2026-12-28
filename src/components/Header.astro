@@ -1,11 +1,12 @@
 ---
 // src/components/Header.astro
+import { certifications } from '../data/certifications';
 import { profile } from '../data/profile';
 const pathname = new URL(Astro.request.url).pathname;
 
 const navLinks = [
   { href: '/work', label: 'Career & Work' },
-  { href: '/certifications', label: 'Recent Certifications (49+)' },
+  { href: '/certifications', label: `Recent Certifications (${certifications.length})` },
   { href: '/philosophy', label: 'Philosophy & STOPPER' },
   { href: '/resume', label: 'Resume Replacement' },
   { href: '/contact', label: 'Contact' },

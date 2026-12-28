@@ -32,6 +32,6 @@ test('no file retypes contact facts that belong to the Profile', () => {
 });
 
 test('patents and co-founded ventures come from their jobs', () => {
-  assert.deepEqual(patents.map((p) => [p.job.slug, p.year]), [['datasonix', '1999']]);
+  assert.deepEqual(patents.map((p) => [p.job.slug, p.number, p.year]), [['datasonix', '5,960,460', '1999']]);
   assert.deepEqual(coFoundedJobs.map((j) => j.slug), ['rebit', 'benchmark', 'datasonix']);
 });

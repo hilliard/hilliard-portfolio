@@ -4,17 +4,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CertificateCard from '../components/CertificateCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { certifications } from '../data/certifications';
-import { careerItems, coFoundedJobs, patents } from '../data/career';
-import { bioStats } from '../data/philosophy';
+import { certifications, certificationYears, featuredCertifications } from '../data/certifications';
+import { careerItems, coFoundedJobs, featuredJobs, patents } from '../data/career';
 import { profile } from '../data/profile';
-
-const featuredProjects = careerItems.filter((job) => job.featured).slice(0, 6);
-const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6);
 ---
 
 <BaseLayout
-  description={`Resume replacement and portfolio for ${profile.name}: ${profile.yearsExperience} years bridging hardware and software, 49+ certifications, US Patent holder, aerospace power designer, startup co-founder, and hockey coach.`}
+  description={`Resume replacement and portfolio for ${profile.name}: ${profile.yearsExperience} years bridging hardware and software, ${certifications.length} certifications, US Patent holder, aerospace power designer, startup co-founder, and hockey coach.`}
 >
   <div class="space-y-24 md:space-y-32">
     <!-- HERO SECTION -->
@@ -63,14 +59,14 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
               href="/work"
               class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-mono-950 font-bold shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 hover:-translate-y-0.5 transition-all"
             >
-              Explore Career History (19+)
+              Explore Career History ({careerItems.length})
             </a>
 
             <a
               href="/certifications"
               class="px-6 py-3.5 rounded-xl bg-mono-900 hover:bg-mono-800 text-mono-100 hover:text-mono-50 border border-mono-700 hover:border-mono-600 transition-all"
             >
-              Browse 49+ Recent Certifications
+              Browse {certifications.length} Recent Certifications
             </a>
 
             <a
@@ -92,8 +88,8 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
         </div>
 
         <div class="glass-card p-5 rounded-xl text-center">
-          <div class="text-2xl sm:text-3xl font-black font-mono text-accent">{bioStats.certificationsCount}</div>
-          <div class="text-[11px] font-mono text-mono-400 mt-1 uppercase tracking-wider">Acquired in Last 2 Years</div>
+          <div class="text-2xl sm:text-3xl font-black font-mono text-accent">{certifications.length} Recent</div>
+          <div class="text-[11px] font-mono text-mono-400 mt-1 uppercase tracking-wider">Certifications {certificationYears}</div>
         </div>
 
         <div class="glass-card p-5 rounded-xl text-center">
@@ -182,13 +178,13 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
           href="/work"
           class="font-mono text-xs text-accent hover:text-gold-300 font-semibold flex items-center gap-1 shrink-0"
         >
-          <span>View All 19 Milestones</span>
+          <span>View All {careerItems.length} Milestones</span>
           <span>→</span>
         </a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {featuredProjects.map((job) => (
+        {featuredJobs.map((job) => (
           <ProjectCard job={job} />
         ))}
       </div>
@@ -200,10 +196,10 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
         <div>
           <div class="text-xs font-mono text-accent uppercase tracking-widest font-bold">● CONTINUOUS LEARNING</div>
           <h2 class="text-2xl sm:text-3xl font-bold font-mono text-mono-50 tracking-tight mt-1">
-            49+ Recent Certifications
+            {certifications.length} Recent Certifications
           </h2>
           <p class="text-xs sm:text-sm text-mono-300 mt-1">
-            All 49+ credentials acquired in the last 2 years across Astro, TypeScript, AI Engineering, MCP, AI Agents, and Fullstack ecosystems.
+            All {certifications.length} credentials earned {certificationYears} across Astro, TypeScript, AI Engineering, MCP, AI Agents, and Fullstack ecosystems.
           </p>
         </div>
 
@@ -211,13 +207,13 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
           href="/certifications"
           class="font-mono text-xs text-accent hover:text-gold-300 font-semibold flex items-center gap-1 shrink-0"
         >
-          <span>Search All 49 Recent Credentials</span>
+          <span>Search All {certifications.length} Recent Credentials</span>
           <span>→</span>
         </a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {featuredCerts.map((cert) => (
+        {featuredCertifications.map((cert) => (
           <CertificateCard cert={cert} />
         ))}
       </div>

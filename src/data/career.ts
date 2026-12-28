@@ -1,4 +1,14 @@
-export interface CareerItem {
+import { findWithNeighbours } from './collection.ts';
+
+export const careerDomains = [
+  { id: 'all', label: 'All Experience' },
+  { id: 'cloud-ai-web', label: 'Cloud, AI & Web Architecture' },
+  { id: 'enterprise-storage', label: 'Enterprise Storage & Hardware' },
+  { id: 'aerospace-specialized', label: 'Aerospace & Mission-Critical' },
+  { id: 'athletics-music-community', label: 'Athletics, Coaching & Music' },
+] as const;
+
+interface CareerEntry {
   id: string;
   slug: string;
   title: string;
@@ -6,13 +16,12 @@ export interface CareerItem {
   company: string;
   location?: string;
   period?: string;
-  domain: 'enterprise-storage' | 'cloud-ai-web' | 'aerospace-specialized' | 'athletics-music-community';
-  domainLabel: string;
+  domain: Exclude<(typeof careerDomains)[number]['id'], 'all'>;
   tags: string[];
   image: string;
   heroImage?: string;
   patent?: {
-    number?: string;
+    number: string;
     title: string;
     year: string;
     image?: string;
@@ -21,11 +30,14 @@ export interface CareerItem {
   contentTitle: string;
   content: string[];
   achievements?: string[];
+  /** Featured jobs all appear on the home page. */
   featured?: boolean;
   coFounded?: boolean;
 }
 
-export const careerItems: CareerItem[] = [
+// To add a job, add an entry here. Order here is display order;
+// counts, labels and links are all worked out below.
+const entries: CareerEntry[] = [
   // 1. GoldTending
   {
     id: "01",
@@ -36,7 +48,6 @@ export const careerItems: CareerItem[] = [
     location: "Westminster, CO",
     period: "2018 - Present",
     domain: "cloud-ai-web",
-    domainLabel: "Cloud, AI & Web Architecture",
     tags: ["AI Architecture", "System Design", "Cloud Systems", "Astro", "Fullstack", "Leadership"],
     image: "/img/Gold-Question-480.jpg",
     heroImage: "/img/Technical-Advising-3096.jpg",
@@ -64,7 +75,6 @@ export const careerItems: CareerItem[] = [
     company: "SketchUp (Trimble)",
     location: "Boulder, CO",
     domain: "cloud-ai-web",
-    domainLabel: "Cloud, AI & Web Architecture",
     tags: ["SketchUp", "Ruby API", "3D Graphics", "Test Automation", "Agile Leadership"],
     image: "/img/SketchUp-tablet-480.jpg",
     heroImage: "/img/SketchUp-extensibility-3096.jpg",
@@ -92,7 +102,6 @@ export const careerItems: CareerItem[] = [
     company: "World Bank",
     location: "Addis Ababa, Ethiopia",
     domain: "aerospace-specialized",
-    domainLabel: "Aerospace & Mission-Critical Systems",
     tags: ["World Bank", "System Architecture", "Hydrological Modeling", "Databases", "International"],
     image: "/img/Me-In-Ethiopia-480.jpg",
     heroImage: "/img/Nile-River-Pictures-Blue-3096.jpg",
@@ -120,7 +129,6 @@ export const careerItems: CareerItem[] = [
     company: "ClickBank",
     location: "Broomfield, CO",
     domain: "cloud-ai-web",
-    domainLabel: "Cloud, AI & Web Architecture",
     tags: ["E-Commerce", "High-Volume FinTech", "Agile QA", "PCI Compliance", "CI/CD"],
     image: "/img/Data-Center-numbers-480.jpg",
     heroImage: "/img/Enterprise-center-3096.jpg",
@@ -149,7 +157,6 @@ export const careerItems: CareerItem[] = [
     company: "Rebit Incorporated",
     location: "Longmont, CO",
     domain: "enterprise-storage",
-    domainLabel: "Enterprise Storage & Hardware Systems",
     tags: ["Cloud Backup", "Continuous Data Protection", "Co-Founder", "Disaster Recovery"],
     image: "/img/Rebit-storage-480.jpg",
     heroImage: "/img/Rebit-cloud-3096.jpg",
@@ -178,7 +185,6 @@ export const careerItems: CareerItem[] = [
     company: "Benchmark Tape Systems",
     location: "Boulder, CO",
     domain: "enterprise-storage",
-    domainLabel: "Enterprise Storage & Hardware Systems",
     tags: ["DLT Tape", "Supply Chain", "SCM", "Manufacturing", "Enterprise Storage"],
     image: "/img/Storage-DLT-Tape-Drive-480.jpg",
     heroImage: "/img/Storage-Tape-Drive-Blue-Library-3096.jpg",
@@ -206,24 +212,24 @@ export const careerItems: CareerItem[] = [
     company: "DataSonix Incorporated",
     location: "Boulder, CO",
     domain: "enterprise-storage",
-    domainLabel: "Enterprise Storage & Hardware Systems",
     tags: ["US Patent Holder", "Hardware Engineering", "Firmware", "Quality Assurance", "SCSI"],
     image: "/img/Hscott-Patent-Certificate-480-blurred.png",
     heroImage: "/img/Data-storage-3096.jpg",
     patent: {
-      title: "Tape drive system and automated data storage mechanism",
+      number: "5,960,460",
+      title: "Non-Intrusive Replication of Hard Disk",
       year: "1999",
       image: "/img/Hscott-Patent-Certificate-1999-480.jpg"
     },
-    summary: "Co-founded DataSonix to pioneer miniature digital tape storage technology (Pereos). Granted US Patent in 1999 for tape storage and automated mechanism innovations.",
+    summary: "Co-founded DataSonix to pioneer miniature digital tape storage technology (Pereos). Granted a US Patent in 1999 for non-intrusive hard disk replication.",
     contentTitle: "Pioneering Miniaturized Digital Storage & US Patent Innovation",
     content: [
       "At DataSonix, I co-founded the engineering efforts behind Pereos, one of the world's smallest digital tape drives designed for portable computing and high-density data backup.",
       "This work required deep hardware-software co-design: writing low-level firmware, establishing meticulous quality control labs, developing SCSI/parallel communication layers, and ensuring extreme mechanical precision.",
-      "My contributions to the physical mechanism and firmware interface culminated in an official US Patent awarded in 1999, validating our innovative approach to automated tape handling."
+      "During my time at DataSonix, I was also awarded US Patent 5,960,460, \"Non-Intrusive Replication of Hard Disk\", on September 28, 1999."
     ],
     achievements: [
-      "Awarded United States Patent in 1999 for innovative tape storage drive mechanisms.",
+      "Awarded United States Patent 5,960,460 in 1999 for non-intrusive replication of a hard disk.",
       "Built and directed the Quality Assurance and IT infrastructure from zero to commercial production.",
       "Co-designed firmware test harnesses and automated stress-testing suites running 24/7."
     ],
@@ -239,7 +245,6 @@ export const careerItems: CareerItem[] = [
     company: "StorageTek Incorporated",
     location: "Louisville, CO",
     domain: "enterprise-storage",
-    domainLabel: "Enterprise Storage & Hardware Systems",
     tags: ["Robotic Tape Libraries", "Mainframe Storage", "Diagnostic Software", "SCSI/Fibre Channel"],
     image: "/img/StorageTek-Cimmaron-480.jpg",
     heroImage: "/img/Storage-Tape-Drive-Blue-Library-3096.jpg",
@@ -266,7 +271,6 @@ export const careerItems: CareerItem[] = [
     company: "Technetics Incorporated",
     location: "Boulder, CO",
     domain: "aerospace-specialized",
-    domainLabel: "Aerospace & Mission-Critical Systems",
     tags: ["NASA Space Shuttle", "Nuclear Submarines", "Power Electronics", "Hardware Design", "Mil-Spec"],
     image: "/img/Space-Shuttle-2-480.jpg",
     heroImage: "/img/Outer-Space-3096.jpg",
@@ -293,7 +297,6 @@ export const careerItems: CareerItem[] = [
     company: "University of Colorado Colorado Springs",
     location: "Colorado Springs, CO",
     domain: "cloud-ai-web",
-    domainLabel: "Cloud, AI & Web Architecture",
     tags: ["Artificial Intelligence", "Neural Networks", "UCCS", "Higher Education", "Research"],
     image: "/img/Hscott-UCCS-AI-Certificate-480.jpg",
     heroImage: "/img/UCCS-classroom-3096.jpg",
@@ -320,7 +323,6 @@ export const careerItems: CareerItem[] = [
     company: "TC Solutions",
     location: "Colorado Springs, CO",
     domain: "aerospace-specialized",
-    domainLabel: "Aerospace & Mission-Critical Systems",
     tags: ["Olympic Athletes", "Performance Analytics", "Database Architecture", "Sports Science"],
     image: "/img/Tommy-Dantzler-Greco-Roman-Wrestler-480.jpg",
     heroImage: "/img/Greco-Roman-Coloseum-3096.jpg",
@@ -348,7 +350,6 @@ export const careerItems: CareerItem[] = [
     location: "Colorado",
     period: "20+ Years",
     domain: "athletics-music-community",
-    domainLabel: "Athletics, Coaching & Craft",
     tags: ["USA Hockey Level 5", "Silver Stick Champion", "State Champion", "Goalie Coach", "Leadership"],
     image: "/img/girl-goalie-480.jpg",
     heroImage: "/img/lighted-ice-rink-3096.jpg",
@@ -376,7 +377,6 @@ export const careerItems: CareerItem[] = [
     company: "Sport Stable Superior",
     location: "Superior, CO",
     domain: "athletics-music-community",
-    domainLabel: "Athletics, Coaching & Craft",
     tags: ["Goalie Philosophy", "STOPPER Framework", "Mental Toughness", "Beer League Veteran"],
     image: "/img/hilli-goalie-480.jpg",
     heroImage: "/img/Ice-Rink-3096.jpg",
@@ -403,7 +403,6 @@ export const careerItems: CareerItem[] = [
     company: "Bass6 Productions",
     location: "Colorado",
     domain: "athletics-music-community",
-    domainLabel: "Athletics, Coaching & Craft",
     tags: ["Custom Bass Builder", "Bass Player", "Live Performance", "Harmonic Backbone", "Audio Engineering"],
     image: "/img/MeAndStevie-HotterThanJuly-480-cropped.jpg",
     heroImage: "/img/Concert-Stage-3096.jpg",
@@ -430,7 +429,6 @@ export const careerItems: CareerItem[] = [
     company: "KGNU 88.5 FM",
     location: "Boulder & Denver, CO",
     domain: "athletics-music-community",
-    domainLabel: "Athletics, Coaching & Craft",
     tags: ["Broadcast Radio", "Community", "Audio Production", "Live Hosting", "Curation"],
     image: "/img/KGNU-Mixer-480.png",
     heroImage: "/img/KGNU-On-Air-3096.png",
@@ -449,13 +447,19 @@ export const careerItems: CareerItem[] = [
   }
 ];
 
-export const careerDomains = [
-  { id: 'all', label: 'All Experience' },
-  { id: 'cloud-ai-web', label: 'Cloud, AI & Web Architecture' },
-  { id: 'enterprise-storage', label: 'Enterprise Storage & Hardware' },
-  { id: 'aerospace-specialized', label: 'Aerospace & Mission-Critical' },
-  { id: 'athletics-music-community', label: 'Athletics, Coaching & Music' },
-];
+export type CareerItem = CareerEntry & { domainLabel: string; path: string };
+
+export const careerItems: CareerItem[] = entries.map((entry) => ({
+  ...entry,
+  domainLabel: careerDomains.find((domain) => domain.id === entry.domain)!.label,
+  path: `/work/${entry.slug}`,
+}));
+
+export const featuredJobs = careerItems.filter((job) => job.featured);
+
+export function findJob(slug: string | undefined) {
+  return findWithNeighbours(careerItems, slug);
+}
 
 /** Every patent, with the job it was granted for. */
 export const patents = careerItems.flatMap((job) => (job.patent ? [{ ...job.patent, job }] : []));
