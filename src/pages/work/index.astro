@@ -3,17 +3,18 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { careerItems, careerDomains } from '../../data/career';
+import { profile } from '../../data/profile';
 ---
 
 <BaseLayout
-  title="Career Milestones & Architecture History | Hilliard M. Scott"
-  description="Explore the 30+ year engineering career of Hilliard M. Scott: Enterprise storage, US Patent holder, aerospace power systems for NASA Space Shuttle, cloud e-commerce, and modern AI."
+  title={`Career Milestones & Architecture History | ${profile.name}`}
+  description={`Explore the ${profile.yearsExperience} year engineering career of ${profile.name}: Enterprise storage, US Patent holder, aerospace power systems for NASA Space Shuttle, cloud e-commerce, and modern AI.`}
 >
   <div class="space-y-12" data-controller="filter">
     <!-- Header -->
     <div class="space-y-4 max-w-3xl">
       <div class="inline-flex items-center gap-2 text-xs font-mono text-accent uppercase tracking-widest font-bold">
-        <span>●</span> 30+ YEARS OF SYSTEMS ENGINEERING
+        <span>●</span> {profile.yearsExperience} YEARS OF SYSTEMS ENGINEERING
       </div>
       <h1 class="text-3xl sm:text-5xl font-black font-mono text-mono-50 tracking-tight">
         Career Milestones & Architecture

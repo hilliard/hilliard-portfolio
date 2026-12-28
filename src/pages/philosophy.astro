@@ -1,12 +1,13 @@
 ---
 // src/pages/philosophy.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { engineeringPrinciples, bioStats } from '../data/philosophy';
+import { engineeringPrinciples } from '../data/philosophy';
+import { profile } from '../data/profile';
 ---
 
 <BaseLayout
-  title="Engineering Philosophy & STOPPER Mindset | Hilliard M. Scott"
-  description="Explore Hilliard M. Scott's software engineering philosophy, hardware-software bridge, zero-defect quality mindset, and the STOPPER goalie gladiator framework."
+  title={`Engineering Philosophy & STOPPER Mindset | ${profile.name}`}
+  description={`Explore ${profile.name}'s software engineering philosophy, hardware-software bridge, zero-defect quality mindset, and the STOPPER goalie gladiator framework.`}
 >
   <div class="max-w-5xl mx-auto space-y-16">
     <!-- Header Hero -->

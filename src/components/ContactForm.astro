@@ -1,5 +1,6 @@
 ---
 // src/components/ContactForm.astro
+import { profile } from '../data/profile';
 ---
 
 <div id="contact-form-frame" class="w-full">
@@ -7,6 +8,7 @@
     id="contact-form"
     method="POST"
     action="/api/contact"
+    data-public-email={profile.email}
     class="glass-card rounded-2xl p-6 sm:p-8 space-y-5"
     onsubmit="
       event.preventDefault();
@@ -46,7 +48,7 @@
       })
       .catch(err => {
         console.error(err);
-        alert('An error occurred. Please email hilliards@gmail.com directly.');
+        alert('An error occurred. Please email ' + form.dataset.publicEmail + ' directly.');
         btn.disabled = false;
         btn.innerHTML = originalText;
       });

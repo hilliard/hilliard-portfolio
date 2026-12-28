@@ -1,14 +1,13 @@
 ---
 // src/pages/resume.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { careerItems } from '../data/career';
-import { certifications } from '../data/certifications';
-import { bioStats } from '../data/philosophy';
+import { careerItems, coFoundedJobs, patents } from '../data/career';
+import { profile } from '../data/profile';
 ---
 
 <BaseLayout
-  title="Interactive Resume Replacement | Hilliard M. Scott"
-  description="Comprehensive interactive resume and executive qualifications for Hilliard M. Scott: Hardware Engineer, Software Architect, US Patent Holder, and Founder."
+  title={`Interactive Resume Replacement | ${profile.name}`}
+  description={`Comprehensive interactive resume and executive qualifications for ${profile.name}: Hardware Engineer, Software Architect, US Patent Holder, and Founder.`}
 >
   <div class="max-w-4xl mx-auto space-y-8 resume-container">
     <!-- Top Action Bar (Hidden in Print) -->
@@ -32,7 +31,7 @@ import { bioStats } from '../data/philosophy';
         </button>
 
         <a
-          href="mailto:hilliards@gmail.com?subject=Portfolio%20Inquiry%20-%20Hilliard%20Scott"
+          href={`mailto:${profile.email}?subject=Portfolio%20Inquiry%20-%20Hilliard%20Scott`}
           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-mono-900 hover:bg-mono-800 text-mono-100 border border-mono-700 transition-all"
         >
           <span>✉ Hire / Inquire</span>
@@ -46,21 +45,21 @@ import { bioStats } from '../data/philosophy';
       <div class="border-b border-mono-800/80 pb-8 flex flex-col sm:flex-row sm:items-start justify-between gap-6">
         <div>
           <h1 class="text-3xl sm:text-4xl font-black font-mono tracking-tight text-mono-50">
-            HILLIARD M. SCOTT
+            {profile.name.toUpperCase()}
           </h1>
           <div class="text-base font-mono text-accent font-semibold mt-1">
-            Software Architect • Hardware Engineer • US Patent Holder • Founder
+            {profile.headline}
           </div>
           <p class="text-xs font-mono text-mono-400 mt-2">
-            Westminster, Colorado • Available for Strategic Technical Advisory & Senior Leadership
+            {profile.location} • {profile.availability}
           </p>
         </div>
 
         <div class="font-mono text-xs text-mono-300 space-y-1 text-left sm:text-right shrink-0">
-          <div><a href="mailto:hilliards@gmail.com" class="hover:text-accent">hilliards@gmail.com</a></div>
-          <div><a href="https://linkedin.com" target="_blank" class="hover:text-accent">linkedin.com/in/hilliard-scott</a></div>
-          <div><a href="https://github.com" target="_blank" class="hover:text-accent">github.com</a></div>
-          <div class="text-mono-400">Westminster, CO 80031</div>
+          <div><a href={`mailto:${profile.email}`} class="hover:text-accent">{profile.email}</a></div>
+          <div><a href={profile.linkedin.url} target="_blank" class="hover:text-accent">{profile.linkedin.display}</a></div>
+          <div><a href={profile.github.url} target="_blank" class="hover:text-accent">{profile.github.display}</a></div>
+          <div class="text-mono-400">{profile.locationShort}</div>
         </div>
       </div>
 
@@ -70,7 +69,7 @@ import { bioStats } from '../data/philosophy';
           EXECUTIVE SUMMARY
         </h2>
         <p class="text-sm text-mono-200 leading-relaxed font-sans">
-          Visionary multi-disciplinary engineer with over {bioStats.yearsExperience} years of experience architecting high-reliability systems from the silicon level to modern cloud platforms and artificial intelligence. Co-founder of 3 successful technology ventures and granted a United States Patent for innovative automated storage mechanisms. Proven leadership spanning aerospace power design for the NASA Space Shuttle, robotic enterprise tape systems (StorageTek), large-scale transactional e-commerce (ClickBank), developer extensibility platforms (SketchUp/Trimble), and international hydrological decision support systems (World Bank).
+          Visionary multi-disciplinary engineer with {profile.yearsExperience} years of experience architecting high-reliability systems from the silicon level to modern cloud platforms and artificial intelligence. Co-founder of {coFoundedJobs.length} successful technology ventures and granted a United States Patent for innovative automated storage mechanisms. Proven leadership spanning aerospace power design for the NASA Space Shuttle, robotic enterprise tape systems (StorageTek), large-scale transactional e-commerce (ClickBank), developer extensibility platforms (SketchUp/Trimble), and international hydrological decision support systems (World Bank).
         </p>
       </section>
 
@@ -80,35 +79,12 @@ import { bioStats } from '../data/philosophy';
           CORE COMPETENCIES & EXPERTISE
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs font-mono">
-          <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <div class="font-bold text-mono-100 mb-1">Architecture & Systems</div>
-            <div class="text-mono-400">Distributed Cloud, Microservices, Event-driven systems, REST/GraphQL, Database modeling</div>
-          </div>
-
-          <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <div class="font-bold text-mono-100 mb-1">AI & Machine Learning</div>
-            <div class="text-mono-400">Neural Networks, RAG architectures, Model Context Protocol (MCP), Autonomous AI Agents</div>
-          </div>
-
-          <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <div class="font-bold text-mono-100 mb-1">Hardware & Firmware</div>
-            <div class="text-mono-400">Power electronics, SCSI/Fibre Channel, tape automation, embedded firmware, Mil-Spec testing</div>
-          </div>
-
-          <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <div class="font-bold text-mono-100 mb-1">Quality & Leadership</div>
-            <div class="text-mono-400">Agile QA management, automated test frameworks, CI/CD pipelines, zero-defect release management</div>
-          </div>
-
-          <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <div class="font-bold text-mono-100 mb-1">Modern Web Stack</div>
-            <div class="text-mono-400">Astro, TypeScript, React, Next.js, Node.js, Express, Tailwind CSS, PostgreSQL, Supabase</div>
-          </div>
-
-          <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <div class="font-bold text-mono-100 mb-1">Intellectual Property</div>
-            <div class="text-mono-400">US Patent 1999 Holder, technical whitepapers, architectural decision records (ADRs)</div>
-          </div>
+          {profile.competencies.map(({ area, skills }) => (
+            <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
+              <div class="font-bold text-mono-100 mb-1">{area}</div>
+              <div class="text-mono-400">{skills}</div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -162,15 +138,16 @@ import { bioStats } from '../data/philosophy';
           PATENTS & SPECIALIZED CREDENTIALS
         </h2>
         <div class="space-y-2 text-xs font-mono text-mono-300">
-          <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <span class="font-bold text-mono-100">United States Patent (1999)</span> — Automated digital tape storage mechanism and drive systems (DataSonix / Pereos).
-          </div>
-          <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <span class="font-bold text-mono-100">University of Colorado Colorado Springs (UCCS)</span> — Postgraduate Certificate in Artificial Intelligence & Neural Networks.
-          </div>
-          <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
-            <span class="font-bold text-mono-100">USA Hockey Level 5 Master Coaching Credential</span> — International Silver Stick Champion, State Champion, Collegiate Nationals Coach.
-          </div>
+          {patents.map((patent) => (
+            <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
+              <span class="font-bold text-mono-100">United States Patent ({patent.year})</span> — {patent.title} ({patent.job.company}).
+            </div>
+          ))}
+          {profile.credentials.map(({ title, detail }) => (
+            <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
+              <span class="font-bold text-mono-100">{title}</span> — {detail}
+            </div>
+          ))}
           <div class="p-3 rounded-lg bg-mono-900/60 border border-mono-800">
             <span class="font-bold text-mono-100">49+ Recent Software & AI Certifications (Acquired in Last 2 Years)</span> — Fullstack, TypeScript, Astro, Next.js, Model Context Protocol (MCP), AI Agents.
           </div>

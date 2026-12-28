@@ -2,11 +2,12 @@
 // src/pages/contact.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
+import { profile } from '../data/profile';
 ---
 
 <BaseLayout
-  title="Contact & Technical Consultation | Hilliard M. Scott"
-  description="Get in touch with Hilliard M. Scott for strategic software & hardware advisory, AI architecture, and engineering consultation."
+  title={`Contact & Technical Consultation | ${profile.name}`}
+  description={`Get in touch with ${profile.name} for strategic software & hardware advisory, AI architecture, and engineering consultation.`}
 >
   <div class="max-w-5xl mx-auto space-y-12">
     <!-- Header -->
@@ -34,14 +35,14 @@ import ContactForm from '../components/ContactForm.astro';
           <div class="space-y-3 text-xs font-mono text-mono-300">
             <div>
               <div class="text-mono-400 text-[10px] uppercase tracking-wider">Direct Email</div>
-              <a href="mailto:hilliards@gmail.com" class="text-accent hover:underline font-bold text-sm">
-                hilliards@gmail.com
+              <a href={`mailto:${profile.email}`} class="text-accent hover:underline font-bold text-sm">
+                {profile.email}
               </a>
             </div>
 
             <div>
               <div class="text-mono-400 text-[10px] uppercase tracking-wider">Location</div>
-              <div class="text-mono-100 font-medium">Westminster, Colorado (Front Range)</div>
+              <div class="text-mono-100 font-medium">{profile.location} (Front Range)</div>
             </div>
 
             <div>
@@ -53,7 +54,7 @@ import ContactForm from '../components/ContactForm.astro';
               <div class="text-mono-400 text-[10px] uppercase tracking-wider">Availability</div>
               <div class="flex items-center gap-2 text-emerald-400 font-semibold">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Open for Advisory & Senior Engineering Roles</span>
+                <span>{profile.availability}</span>
               </div>
             </div>
           </div>
@@ -64,22 +65,12 @@ import ContactForm from '../components/ContactForm.astro';
             Areas of Advisory & Consulting
           </h2>
           <ul class="space-y-2 text-xs font-mono text-mono-300">
-            <li class="flex items-start gap-2">
-              <span class="text-accent shrink-0 font-bold">▸</span>
-              <span>Hardware-Software Co-Design & Embedded Storage Systems</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-accent shrink-0 font-bold">▸</span>
-              <span>Fullstack Web Architecture (Astro, TypeScript, Next.js, Node)</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-accent shrink-0 font-bold">▸</span>
-              <span>Model Context Protocol (MCP) & Autonomous AI Agent Integration</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-accent shrink-0 font-bold">▸</span>
-              <span>Quality Assurance Strategy, Test Automation & Fault Tolerance</span>
-            </li>
+            {profile.advisoryAreas.map((area) => (
+              <li class="flex items-start gap-2">
+                <span class="text-accent shrink-0 font-bold">▸</span>
+                <span>{area}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

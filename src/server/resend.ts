@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { profile } from '../data/profile';
 
 const resendApiKey = import.meta.env.RESEND_API_KEY || process.env.RESEND_API_KEY;
 
@@ -10,7 +11,7 @@ export async function sendContactEmail(data: {
   subject?: string;
   message: string;
 }) {
-  const recipient = process.env.CONTACT_TO_EMAIL || 'hilliards@gmail.com';
+  const recipient = process.env.CONTACT_TO_EMAIL || profile.email;
   const sender = process.env.CONTACT_FROM_EMAIL || 'onboarding@resend.dev';
 
   if (!resend) {

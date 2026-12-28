@@ -5,16 +5,16 @@ import CertificateCard from '../components/CertificateCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { certifications } from '../data/certifications';
-import { careerItems } from '../data/career';
-import { engineeringPrinciples, bioStats } from '../data/philosophy';
+import { careerItems, coFoundedJobs, patents } from '../data/career';
+import { bioStats } from '../data/philosophy';
+import { profile } from '../data/profile';
 
 const featuredProjects = careerItems.filter((job) => job.featured).slice(0, 6);
 const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6);
 ---
 
 <BaseLayout
-  title="Hilliard M. Scott | Software Architect, Hardware Engineer & Founder"
-  description="Resume replacement and portfolio for Hilliard M. Scott: 30+ years bridging hardware and software, 49+ certifications, US Patent holder, aerospace power designer, startup co-founder, and hockey coach."
+  description={`Resume replacement and portfolio for ${profile.name}: ${profile.yearsExperience} years bridging hardware and software, 49+ certifications, US Patent holder, aerospace power designer, startup co-founder, and hockey coach.`}
 >
   <div class="space-y-24 md:space-y-32">
     <!-- HERO SECTION -->
@@ -28,7 +28,7 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
           <div class="relative w-64 sm:w-72 lg:w-full max-w-xs rounded-2xl overflow-hidden glass-card p-2 border-mono-700/80 shadow-2xl">
             <img
               src="/img/Hilli-Business.jpg"
-              alt="Hilliard M. Scott"
+              alt={profile.name}
               class="w-full aspect-[3/4] object-cover object-top rounded-xl"
               loading="eager"
               decoding="async"
@@ -41,7 +41,7 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
           <!-- Live Status Pill -->
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mono-900/90 border border-mono-700/80 shadow-lg text-xs font-mono backdrop-blur-md">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="text-mono-200">Available for Technical Advisory & Senior Architecture</span>
+            <span class="text-mono-200">{profile.availability}</span>
           </div>
 
           <!-- Main Title -->
@@ -54,7 +54,7 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
 
           <!-- Subtitle -->
           <p class="text-base sm:text-lg lg:text-xl text-mono-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-sans">
-            I am <strong class="text-mono-50 font-mono">Hilliard M. Scott</strong> — a multi-disciplinary hardware engineer, software architect, US patent holder, and coach. I build resilient systems, bridge physical circuits with modern cloud architectures, and add relentless value wherever technology meets reality.
+            I am <strong class="text-mono-50 font-mono">{profile.name}</strong> — a multi-disciplinary hardware engineer, software architect, US patent holder, and coach. I build resilient systems, bridge physical circuits with modern cloud architectures, and add relentless value wherever technology meets reality.
           </p>
 
           <!-- CTA Action Buttons -->
@@ -87,7 +87,7 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
       <!-- STATS TICKER METRICS -->
       <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
         <div class="glass-card p-5 rounded-xl text-center">
-          <div class="text-2xl sm:text-3xl font-black font-mono text-accent">{bioStats.yearsExperience}</div>
+          <div class="text-2xl sm:text-3xl font-black font-mono text-accent">{profile.yearsExperience}</div>
           <div class="text-[11px] font-mono text-mono-400 mt-1 uppercase tracking-wider">Hardware & Software</div>
         </div>
 
@@ -97,12 +97,12 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
         </div>
 
         <div class="glass-card p-5 rounded-xl text-center">
-          <div class="text-2xl sm:text-3xl font-black font-mono text-gold-400">1 Patent</div>
-          <div class="text-[11px] font-mono text-mono-400 mt-1 uppercase tracking-wider">United States Patent (1999)</div>
+          <div class="text-2xl sm:text-3xl font-black font-mono text-gold-400">{patents.length} {patents.length === 1 ? 'Patent' : 'Patents'}</div>
+          <div class="text-[11px] font-mono text-mono-400 mt-1 uppercase tracking-wider">United States Patent ({patents.map((p) => p.year).join(', ')})</div>
         </div>
 
         <div class="glass-card p-5 rounded-xl text-center">
-          <div class="text-2xl sm:text-3xl font-black font-mono text-accent">3 Startups</div>
+          <div class="text-2xl sm:text-3xl font-black font-mono text-accent">{coFoundedJobs.length} Startups</div>
           <div class="text-[11px] font-mono text-mono-400 mt-1 uppercase tracking-wider">Co-Founded Ventures</div>
         </div>
       </div>
@@ -119,7 +119,7 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
             </div>
 
             <h2 class="text-2xl sm:text-4xl font-bold font-mono text-mono-50 tracking-tight">
-              A Multi-Disciplinary Problem Solver Located in Westminster, CO
+              A Multi-Disciplinary Problem Solver Located in {profile.locationShort}
             </h2>
 
             <div class="space-y-4 text-sm sm:text-base text-mono-300 leading-relaxed font-sans">
@@ -156,7 +156,7 @@ const featuredCerts = certifications.filter((cert) => cert.featured).slice(0, 6)
                 class="w-full h-80 object-cover rounded-xl"
               />
               <div class="p-3 text-center">
-                <div class="text-xs font-mono font-bold text-mono-100">Hilliard M. Scott</div>
+                <div class="text-xs font-mono font-bold text-mono-100">{profile.name}</div>
                 <div class="text-[11px] font-mono text-mono-400">Rappelling 3rd Flatiron, Boulder, CO</div>
               </div>
             </div>

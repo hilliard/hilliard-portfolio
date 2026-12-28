@@ -22,6 +22,7 @@ export interface CareerItem {
   content: string[];
   achievements?: string[];
   featured?: boolean;
+  coFounded?: boolean;
 }
 
 export const careerItems: CareerItem[] = [
@@ -144,6 +145,7 @@ export const careerItems: CareerItem[] = [
     slug: "rebit",
     title: "Rebit Incorporated",
     role: "Director IT / QA, Co-Founder",
+    coFounded: true,
     company: "Rebit Incorporated",
     location: "Longmont, CO",
     domain: "enterprise-storage",
@@ -172,6 +174,7 @@ export const careerItems: CareerItem[] = [
     slug: "benchmark",
     title: "Benchmark Tape Systems",
     role: "Director IT / SCM, Co-Founder",
+    coFounded: true,
     company: "Benchmark Tape Systems",
     location: "Boulder, CO",
     domain: "enterprise-storage",
@@ -199,6 +202,7 @@ export const careerItems: CareerItem[] = [
     slug: "datasonix",
     title: "DataSonix Incorporated",
     role: "Director IT / QA, Co-Founder",
+    coFounded: true,
     company: "DataSonix Incorporated",
     location: "Boulder, CO",
     domain: "enterprise-storage",
@@ -293,7 +297,7 @@ export const careerItems: CareerItem[] = [
     tags: ["Artificial Intelligence", "Neural Networks", "UCCS", "Higher Education", "Research"],
     image: "/img/Hscott-UCCS-AI-Certificate-480.jpg",
     heroImage: "/img/UCCS-classroom-3096.jpg",
-    summary: "Completed rigorous Artificial Intelligence postgraduate specialization at UCCS, mastering neural network architectures, machine learning algorithms, and real-world AI system design.",
+    summary: "Completed the Strategic Artificial Intelligence Program at UCCS Executive Education and served as a program Advisory Member, mastering neural network architectures, machine learning algorithms, and real-world AI system design.",
     contentTitle: "Deep Academic Rigor in Modern Artificial Intelligence & Neural Systems",
     content: [
       "Completed advanced Artificial Intelligence certifications and coursework through the University of Colorado Colorado Springs (UCCS).",
@@ -452,3 +456,8 @@ export const careerDomains = [
   { id: 'aerospace-specialized', label: 'Aerospace & Mission-Critical' },
   { id: 'athletics-music-community', label: 'Athletics, Coaching & Music' },
 ];
+
+/** Every patent, with the job it was granted for. */
+export const patents = careerItems.flatMap((job) => (job.patent ? [{ ...job.patent, job }] : []));
+
+export const coFoundedJobs = careerItems.filter((job) => job.coFounded);

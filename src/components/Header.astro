@@ -1,5 +1,6 @@
 ---
 // src/components/Header.astro
+import { profile } from '../data/profile';
 const pathname = new URL(Astro.request.url).pathname;
 
 const navLinks = [
@@ -28,13 +29,13 @@ const isActive = (path: string) => {
       </div>
       <div>
         <div class="font-bold tracking-tight text-mono-50 font-mono text-sm group-hover:text-accent transition-colors flex items-center gap-2">
-          HILLIARD M. SCOTT
+          {profile.name.toUpperCase()}
           <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-accent/15 text-accent border border-accent/30">
             Founder
           </span>
         </div>
         <div class="text-[11px] font-mono text-mono-400">
-          Software & Hardware Architect • Westminster, CO
+          Software & Hardware Architect • {profile.locationShort}
         </div>
       </div>
     </a>
@@ -158,9 +159,9 @@ const isActive = (path: string) => {
           <div class="pt-6 border-t border-mono-800 text-xs font-mono text-mono-400">
             <div class="flex items-center gap-2 mb-2">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Available for Technical Advisory</span>
+              <span>{profile.availability}</span>
             </div>
-            <div>Hilliard M. Scott • GoldTending</div>
+            <div>{profile.name} • GoldTending</div>
           </div>
         </div>
       </div>

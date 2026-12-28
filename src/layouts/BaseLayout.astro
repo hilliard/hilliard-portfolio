@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import Toast from '../components/Toast.astro';
+import { profile } from '../data/profile';
 import '../styles/global.css';
 
 interface Props {
@@ -13,8 +14,8 @@ interface Props {
 }
 
 const {
-  title = 'Hilliard M. Scott | Software Architect, Hardware Engineer & Founder',
-  description = 'Resume replacement and engineering portfolio of Hilliard M. Scott. 30+ years bridging hardware & software, enterprise storage systems, US Patent holder, AI engineering, and coaching.',
+  title = `${profile.name} | ${profile.headline}`,
+  description = `Resume replacement and engineering portfolio of ${profile.name}. ${profile.yearsExperience} years bridging hardware & software, enterprise storage systems, US Patent holder, AI engineering, and coaching.`,
   image = '/img/Hilliard-Repelling-3rd-Flatiiron-480.jpg',
 } = Astro.props;
 
