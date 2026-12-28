@@ -48,16 +48,15 @@ const entries: CertificationEntry[] = [
     "summary": "Completed a 108-hour path covering front-end and back-end development, databases, APIs, authentication and deployment.",
     "descriptions": [],
     "skills": [
-      "Front-end fundamentals",
-      "HTML, CSS, JavaScript",
-      "Modern frameworks",
-      "Back-end development",
-      "Server-side languages",
-      "Database design and management",
-      "API development",
-      "Authentication and security",
-      "Deployment and scaling",
-      "Full application architecture"
+      "HTML, CSS and JavaScript",
+      "React",
+      "TypeScript",
+      "Node.js and Express APIs",
+      "SQL and Supabase",
+      "Next.js",
+      "Authentication",
+      "Testing",
+      "AI engineering basics"
     ],
     "featured": true
   },
@@ -77,16 +76,15 @@ const entries: CertificationEntry[] = [
     "summary": "Completed an 81-hour career path in HTML, CSS, JavaScript and React, along with the professional practices of front-end development.",
     "descriptions": [],
     "skills": [
-      "HTML fundamentals",
-      "CSS and responsive design",
-      "JavaScript mastery",
-      "React and components",
-      "State management",
-      "API integration",
-      "Testing and debugging",
-      "Performance optimization",
-      "Career development",
-      "Building professional portfolio"
+      "HTML and CSS",
+      "JavaScript",
+      "Responsive design",
+      "Accessible development",
+      "Working with APIs",
+      "Git branches and code reviews",
+      "UI design",
+      "React",
+      "Advanced React patterns"
     ],
     "featured": true
   },
@@ -107,16 +105,13 @@ const entries: CertificationEntry[] = [
     "summary": "Completed an 11-hour path on building generative AI-powered applications and adding AI features to web products.",
     "descriptions": [],
     "skills": [
-      "Machine learning fundamentals",
-      "Supervised learning algorithms",
-      "Unsupervised learning",
-      "Deep learning basics",
-      "Neural networks",
-      "Computer vision",
-      "Natural language processing",
-      "Model evaluation and optimization",
-      "Deployment and production",
-      "Building AI applications"
+      "Generative AI APIs",
+      "Prompting and structured output",
+      "Open-source models with Hugging Face",
+      "Embeddings and vector databases",
+      "Retrieval-augmented generation (RAG)",
+      "AI agents and tool calling",
+      "Deploying AI apps"
     ],
     "featured": true
   },
@@ -164,16 +159,14 @@ const entries: CertificationEntry[] = [
     "summary": "Studied Astro for building fast, content-focused websites, including components, routing and content. This portfolio is built with it.",
     "descriptions": [],
     "skills": [
-      "Astro fundamentals",
-      "Component patterns",
-      "Static site generation",
-      "Dynamic routing",
-      "Data fetching and APIs",
-      "Markdown integration",
-      "CSS and styling",
-      "Deployment strategies",
-      "Performance optimization",
-      "Island architecture"
+      "Astro project setup",
+      "Reusable components",
+      "Slots",
+      "Scoped and shared styles",
+      "JSON data",
+      "Markdown and frontmatter",
+      "Routing",
+      "Deployment"
     ],
     "featured": true
   },
@@ -194,16 +187,13 @@ const entries: CertificationEntry[] = [
     "summary": "Studied the Model Context Protocol, the standard for connecting AI models to external tools and data, including how MCP servers and clients work together.",
     "descriptions": [],
     "skills": [
-      "MCP architecture and concepts",
-      "Protocol specification",
-      "Building MCP servers",
-      "Building MCP clients",
-      "Tool definition and exposure",
-      "Resource management",
-      "Error handling",
-      "Integration with AI models",
-      "Security considerations",
-      "Real-world MCP applications"
+      "MCP architecture",
+      "Building an MCP server",
+      "Defining tools",
+      "Exposing resources",
+      "MCP clients",
+      "Transports",
+      "Local and remote servers"
     ],
     "featured": true
   },
@@ -224,16 +214,12 @@ const entries: CertificationEntry[] = [
     "summary": "Learned to build LLM-powered agents that reason through a task, choose tools and take actions.",
     "descriptions": [],
     "skills": [
-      "Agent fundamentals",
-      "Agent architectures",
-      "Decision-making systems",
-      "Reinforcement learning",
-      "Planning algorithms",
-      "Knowledge representation",
-      "Multi-agent systems",
-      "Agent communication",
-      "Real-world applications",
-      "Building autonomous systems"
+      "Tool definitions",
+      "Agent loops",
+      "Tool parameters",
+      "Handling tool calls and failures",
+      "Model memory",
+      "Managing agent conversations"
     ],
     "featured": true
   },
@@ -253,15 +239,12 @@ const entries: CertificationEntry[] = [
     "summary": "Built a responsive developer portfolio with HTML and CSS, then deployed it to a DigitalOcean server.",
     "descriptions": [],
     "skills": [
-      "Understand how to set up a basic HTML structure for a webpage.",
-      "Implement custom properties and general styles using CSS.",
-      "Build an intro section with clear text formatting and structure.",
-      "Design the services section with appropriate layout and design elements.",
-      "Create a portfolio layout with images and project details.",
-      "Incorporate Font Awesome icons for social media links.",
-      "Set up a responsive navigation system with hamburger menu functionality.",
-      "Understand the basics of deploying a website using DigitalOcean Droplets.",
-      "Upload website files via FTP to a cloud server for hosting"
+      "Semantic page structure",
+      "CSS custom properties",
+      "Responsive navigation",
+      "Portfolio layouts",
+      "Font Awesome icons",
+      "DigitalOcean deployment"
     ],
     "featured": false
   },
@@ -281,28 +264,15 @@ const entries: CertificationEntry[] = [
     "summary": "Built a responsive, multi-page website from professional Figma designs using HTML, CSS and JavaScript, including a reusable design system, accessible tabs and keyboard navigation.",
     "descriptions": [],
     "skills": [
-      "Creating design systems",
-      "CSS resets",
+      "Design systems",
       "Utility classes",
-      "Using color",
       "Responsive typography",
-      "Adding spacing",
-      "Effective buttons",
-      "Underline indicators",
-      "Dot indicators",
-      "Number indicators",
-      "Grid containers",
-      "Responsiveness",
-      "Adding background images",
-      "Navigation",
-      "Open/close buttons",
-      "Accessibility tweaks",
-      "Skip to content",
-      "Alignment",
-      "The picture element",
+      "CSS Grid",
+      "Responsive navigation",
+      "Accessible tabs",
       "Keyboard navigation",
-      "Tabs",
-      "Refactoring"
+      "Skip links",
+      "The picture element"
     ],
     "featured": false
   },
@@ -323,16 +293,12 @@ const entries: CertificationEntry[] = [
     "summary": "Built a movie search app in React that takes user input, fetches results from an API and displays them.",
     "descriptions": [],
     "skills": [
-      "React fundamentals and hooks",
-      "Working with REST APIs",
-      "State management with useState",
-      "Form handling and validation",
-      "Component composition",
-      "Conditional rendering",
-      "Event handling",
-      "Styling React components",
-      "Fetching and displaying data",
-      "Building a complete project from scratch"
+      "React components",
+      "useState",
+      "Fetching API data",
+      "Form input",
+      "Rendering lists",
+      "Card layouts"
     ],
     "featured": false
   },
@@ -353,16 +319,12 @@ const entries: CertificationEntry[] = [
     "summary": "Practiced designing flexible React components that can be shared across projects, using composition, context and custom hooks.",
     "descriptions": [],
     "skills": [
-      "Component composition patterns",
-      "Prop drilling and prop management",
-      "State lifting and context",
-      "Render props pattern",
-      "Higher-order components",
-      "Custom hooks creation",
-      "Component testing strategies",
-      "Performance optimization",
-      "Reusability best practices",
-      "Real-world component design"
+      "Controlled components",
+      "Refs and forwarding refs",
+      "useReducer",
+      "Custom hooks",
+      "Compound components",
+      "Context API"
     ],
     "featured": false
   },
@@ -382,16 +344,12 @@ const entries: CertificationEntry[] = [
     "summary": "Turned Figma designs into responsive websites with semantic HTML and CSS, working from the design specifications.",
     "descriptions": [],
     "skills": [
-      "Figma basics for developers",
-      "Reading and understanding design specs",
-      "Semantic HTML structure",
-      "CSS layout techniques",
-      "Responsive design implementation",
-      "Interactive elements with JavaScript",
-      "Typography and color implementation",
-      "Animation and transitions",
-      "Cross-browser compatibility",
-      "Professional workflow and collaboration"
+      "Working from Figma designs",
+      "Semantic HTML",
+      "Mobile-first CSS",
+      "Responsive layouts",
+      "Interactive navigation",
+      "Netlify deployment"
     ],
     "featured": false
   },
@@ -412,16 +370,13 @@ const entries: CertificationEntry[] = [
     "summary": "Learned to deploy AI applications on Cloudflare, using Workers to run code close to users.",
     "descriptions": [],
     "skills": [
-      "Cloudflare Workers introduction",
-      "Edge computing fundamentals",
-      "AI model integration with Cloudflare",
-      "Deployment best practices",
-      "Performance optimization",
-      "Monitoring and logging",
-      "Security and authentication",
-      "Cost optimization strategies",
-      "Scaling AI applications",
-      "Real-world deployment scenarios"
+      "Cloudflare Workers",
+      "Connecting to the OpenAI API",
+      "CORS and preflight requests",
+      "AI Gateway",
+      "Error handling",
+      "Cloudflare Pages",
+      "Custom domains"
     ],
     "featured": false
   },
@@ -441,16 +396,13 @@ const entries: CertificationEntry[] = [
     "summary": "Worked through CSS Flexbox in depth, including alignment, wrapping, and growing and shrinking items in responsive layouts.",
     "descriptions": [],
     "skills": [
-      "Flexbox container properties",
-      "Flex item properties",
-      "Alignment and justification",
-      "Flex directions and wrapping",
-      "Growing and shrinking items",
-      "Ordering elements",
-      "Responsive layouts with Flexbox",
-      "Common patterns and solutions",
-      "Combining with CSS Grid",
-      "Best practices and performance"
+      "Main and cross axes",
+      "justify-content and align-items",
+      "Wrapping",
+      "Grow, shrink and basis",
+      "Item order",
+      "Responsive navigation",
+      "Image grids"
     ],
     "featured": false
   },
@@ -467,19 +419,15 @@ const entries: CertificationEntry[] = [
     "image": "/img/Certificates/images/Front-End-Developer-Interview-Tips.jpg",
     "secondaryImage": "/img/Technical-Advising-3096.jpg",
     "pdf": "/img/Certificates/pdfs/Front-End-Developer-Interview-Tips.pdf",
-    "summary": "Prepared for front-end technical interviews, including common questions, coding challenges and explaining solutions clearly.",
+    "summary": "Prepared for front-end interviews, including common JavaScript, CSS and Git questions, and presenting work on GitHub and LinkedIn.",
     "descriptions": [],
     "skills": [
-      "Common interview questions",
-      "JavaScript coding challenges",
-      "HTML and CSS deep dives",
-      "React and framework questions",
-      "Behavioral interview tips",
-      "Problem-solving strategies",
-      "Portfolio projects to showcase",
-      "Salary negotiation tips",
-      "Remote interview best practices",
-      "Post-interview follow-up"
+      "JavaScript interview questions",
+      "CSS interview questions",
+      "Git fundamentals",
+      "Agile and Scrum",
+      "GitHub and LinkedIn profiles",
+      "Job search strategy"
     ],
     "featured": false
   },
@@ -500,16 +448,13 @@ const entries: CertificationEntry[] = [
     "summary": "Learned to build applications with Mistral AI's language models through its API, in a course created by Mistral AI and Scrimba.",
     "descriptions": [],
     "skills": [
-      "Mistral AI basics",
-      "API authentication and setup",
-      "Making API requests",
-      "Model parameters and options",
-      "Token management",
-      "Streaming responses",
+      "Chat completions API",
+      "Embeddings",
+      "Splitting text into chunks",
+      "Vector databases",
+      "Retrieval-augmented generation (RAG)",
       "Function calling",
-      "Error handling",
-      "Scrimba integration",
-      "Production deployment"
+      "Running models locally with Ollama"
     ],
     "featured": false
   },
@@ -530,16 +475,14 @@ const entries: CertificationEntry[] = [
     "summary": "Learned the foundations of AI engineering by building web apps powered by large language models.",
     "descriptions": [],
     "skills": [
-      "AI and machine learning basics",
-      "Neural networks fundamentals",
-      "Supervised and unsupervised learning",
-      "Data preprocessing techniques",
-      "Model training and evaluation",
-      "Popular AI frameworks",
-      "Natural language processing basics",
-      "Computer vision introduction",
-      "Ethics in AI",
-      "Real-world AI applications"
+      "LLM API requests",
+      "System messages",
+      "Few-shot prompting",
+      "Tokens and context windows",
+      "Streaming responses",
+      "Structured outputs",
+      "Error handling",
+      "Securing API calls on a backend"
     ],
     "featured": false
   },
@@ -560,16 +503,12 @@ const entries: CertificationEntry[] = [
     "summary": "Learned to work with Anthropic's Claude models through the API, including writing prompts and handling responses in an application.",
     "descriptions": [],
     "skills": [
-      "Claude API basics",
-      "Prompt engineering with Claude",
-      "API authentication and setup",
-      "Making API requests",
-      "Context and token management",
-      "Claude model capabilities",
-      "Error handling and retry logic",
-      "Real-time applications",
-      "Integration patterns",
-      "Best practices and optimization"
+      "Claude API setup",
+      "Prompt engineering",
+      "Text summarization",
+      "Image input",
+      "Error handling",
+      "Cloudflare deployment"
     ],
     "featured": false
   },
@@ -589,16 +528,12 @@ const entries: CertificationEntry[] = [
     "summary": "Used OpenAI's DALL-E and GPT-4 Vision APIs to create, edit and analyze images.",
     "descriptions": [],
     "skills": [
-      "Dall-E API basics",
-      "Authentication and setup",
-      "Image generation API",
-      "Prompt engineering for images",
-      "Image editing and variations",
-      "API integration",
-      "Error handling",
-      "Cost optimization",
-      "Real-world applications",
-      "Advanced techniques"
+      "Image generation",
+      "Prompting for images",
+      "Image size, quality and style",
+      "Editing images",
+      "Image variations",
+      "GPT-4 with Vision"
     ],
     "featured": false
   },
@@ -618,16 +553,13 @@ const entries: CertificationEntry[] = [
     "summary": "Studied NestJS for structured server-side TypeScript, including modules, controllers, services and dependency injection.",
     "descriptions": [],
     "skills": [
-      "NestJS project setup",
-      "Controllers and routing",
-      "Services and providers",
-      "Modules and dependency injection",
-      "Database integration",
-      "Authentication and authorization",
-      "Error handling",
-      "Middleware and guards",
-      "Testing strategies",
-      "Deployment options"
+      "Modules and decorators",
+      "Controllers",
+      "Services",
+      "REST endpoints",
+      "Exception handling",
+      "Pipes for validation",
+      "Guards"
     ],
     "featured": false
   },
@@ -648,16 +580,13 @@ const entries: CertificationEntry[] = [
     "summary": "Studied Supabase as an application backend, including its PostgreSQL database, user authentication and real-time updates.",
     "descriptions": [],
     "skills": [
-      "Supabase project setup",
-      "Authentication and user management",
-      "PostgreSQL database operations",
-      "Real-time subscriptions",
-      "File storage with Supabase",
-      "Edge functions",
-      "Security and policies",
-      "API integration",
-      "Performance optimization",
-      "Deploying with Supabase"
+      "Database schema design",
+      "Queries and aggregates",
+      "Realtime subscriptions",
+      "User authentication",
+      "Sessions and JWTs",
+      "Row Level Security",
+      "Database triggers"
     ],
     "featured": false
   },
@@ -677,16 +606,13 @@ const entries: CertificationEntry[] = [
     "summary": "Studied Vite as a front-end build tool, including project setup, hot module replacement and production builds.",
     "descriptions": [],
     "skills": [
-      "Vite project setup",
-      "Hot module replacement HMR",
-      "ES modules support",
-      "Vue and React integration",
-      "CSS preprocessing",
-      "Static asset handling",
-      "Build optimization",
+      "React project setup",
+      "Static assets",
       "Environment variables",
-      "Plugin system",
-      "Advanced configuration"
+      "TypeScript with Vite",
+      "Production builds",
+      "Configuration",
+      "Plugins"
     ],
     "featured": false
   },
@@ -706,16 +632,14 @@ const entries: CertificationEntry[] = [
     "summary": "Covered the modern JavaScript features introduced from ES6 onward, including arrow functions, destructuring, modules and promises.",
     "descriptions": [],
     "skills": [
-      "Arrow functions and this binding",
-      "Destructuring assignment",
       "Template literals",
-      "Classes and inheritance",
-      "Promises and async/await",
-      "Modules and imports",
+      "Destructuring",
       "Spread and rest operators",
-      "Array and object methods",
-      "Map, Set, and WeakMap",
-      "Generators and iterators"
+      "Arrow functions",
+      "Modules",
+      "Classes",
+      "Promises and async/await",
+      "Fetch"
     ],
     "featured": false
   },
@@ -736,16 +660,14 @@ const entries: CertificationEntry[] = [
     "summary": "Completed a 13-hour advanced React course covering reusable component patterns, custom hooks, routing and performance.",
     "descriptions": [],
     "skills": [
-      "Advanced hooks patterns",
-      "Context API optimization",
-      "State management solutions",
-      "Performance profiling",
-      "Code splitting and lazy loading",
-      "Render optimization",
-      "Error boundaries",
-      "Concurrent features",
-      "Advanced component patterns",
-      "Testing advanced components"
+      "Compound components",
+      "Context API",
+      "Render props",
+      "Custom hooks",
+      "React Router",
+      "Measuring performance",
+      "Code splitting",
+      "Memoization"
     ],
     "featured": false
   },
@@ -766,15 +688,12 @@ const entries: CertificationEntry[] = [
     "descriptions": [],
     "skills": [
       "Variables and data types",
-      "Operators and expressions",
-      "Control flow if/else and loops",
+      "Operators",
+      "Strings",
+      "Arrays",
+      "Objects",
       "Functions and scope",
-      "Arrays and objects",
-      "DOM manipulation",
-      "Event handling",
-      "Debugging techniques",
-      "Common patterns",
-      "Best practices"
+      "Control flow"
     ],
     "featured": false
   },
@@ -794,16 +713,11 @@ const entries: CertificationEntry[] = [
     "summary": "Studied how to give AI models the right context, including structuring instructions and managing a limited context window.",
     "descriptions": [],
     "skills": [
-      "Context fundamentals",
-      "Prompt structure and design",
-      "Token management",
-      "Context window optimization",
-      "Few-shot learning",
-      "Role-playing and personas",
-      "Chain-of-thought prompting",
-      "Error correction strategies",
-      "Testing and iteration",
-      "Advanced techniques"
+      "System prompts",
+      "Context window management",
+      "Summarizing context",
+      "Vercel AI SDK",
+      "OpenRouter"
     ],
     "featured": true
   },
@@ -824,16 +738,12 @@ const entries: CertificationEntry[] = [
     "summary": "Learned to build data visualizations for the web with D3.js, using data joins, scales, axes and SVG.",
     "descriptions": [],
     "skills": [
-      "D3.js fundamentals",
-      "Selections and bindings",
-      "Data joins",
-      "Scales and axes",
-      "Transitions and animations",
-      "SVG and canvas",
-      "Layout algorithms",
-      "Interactive visualizations",
-      "Performance optimization",
-      "Advanced techniques"
+      "Selections",
+      "Loading and binding data",
+      "Scales",
+      "Axes",
+      "SVG elements",
+      "Bar, line and pie charts"
     ],
     "featured": false
   },
@@ -854,16 +764,13 @@ const entries: CertificationEntry[] = [
     "summary": "Studied Express.js for building web servers and REST APIs in Node.js, including routing, middleware and error handling.",
     "descriptions": [],
     "skills": [
-      "Express.js fundamentals",
-      "Routing and HTTP methods",
-      "Middleware and request handling",
-      "Template engines",
-      "Static file serving",
-      "RESTful API design",
-      "Database integration",
-      "Authentication",
-      "Error handling",
-      "Deployment"
+      "Routing",
+      "Path and query parameters",
+      "Middleware",
+      "SQLite",
+      "Password hashing",
+      "Session authentication",
+      "File uploads"
     ],
     "featured": false
   },
@@ -884,16 +791,11 @@ const entries: CertificationEntry[] = [
     "summary": "Built web apps on Firebase with HTML, CSS and JavaScript, using its hosted authentication and database services.",
     "descriptions": [],
     "skills": [
-      "Firebase project setup",
-      "Realtime Database operations",
-      "Firestore collections and documents",
-      "User authentication",
+      "Email and Google sign-in",
+      "Cloud Firestore",
+      "Realtime updates",
       "Security rules",
-      "File storage",
-      "Cloud Functions",
-      "Hosting and deployment",
-      "Analytics and monitoring",
-      "Scalability and optimization"
+      "Queries and filters"
     ],
     "featured": false
   },
@@ -914,16 +816,13 @@ const entries: CertificationEntry[] = [
     "summary": "Completed a 15-hour modern React course covering components, props, state, forms and side effects.",
     "descriptions": [],
     "skills": [
-      "Event handling in React",
-      "Form handling and validation",
-      "State management strategies",
-      "Controlled components",
-      "User input processing",
-      "Real-time updates",
-      "Animations and transitions",
-      "Gesture handling",
-      "Accessibility for interactivity",
-      "Performance optimization"
+      "JSX",
+      "Components and props",
+      "State",
+      "Forms",
+      "Conditional rendering",
+      "Side effects with useEffect",
+      "Working with APIs"
     ],
     "featured": false
   },
@@ -943,16 +842,14 @@ const entries: CertificationEntry[] = [
     "summary": "Completed a 9-hour JavaScript course, building interactive browser projects from the fundamentals up.",
     "descriptions": [],
     "skills": [
-      "Closures and scope chains",
-      "Prototypes and inheritance",
-      "Event loop and timing",
-      "Promises and async/await",
-      "Higher-order functions",
-      "Design patterns",
-      "Error handling",
-      "Performance optimization",
-      "Memory management",
-      "Best practices"
+      "Variables and functions",
+      "Conditionals",
+      "Arrays and objects",
+      "Loops",
+      "DOM manipulation",
+      "Event listeners",
+      "Local storage",
+      "Chrome extensions"
     ],
     "featured": false
   },
@@ -972,16 +869,13 @@ const entries: CertificationEntry[] = [
     "summary": "Covered Markdown essentials, including headings, lists, links, images, tables and code blocks, while starting a blog.",
     "descriptions": [],
     "skills": [
-      "Markdown basics",
-      "Headings and hierarchy",
+      "Headings and paragraphs",
       "Text formatting",
-      "Lists and indentation",
+      "Lists",
       "Links and images",
       "Code blocks",
-      "Tables and alignment",
-      "Extensions and variants",
-      "Best practices",
-      "Tools and editors"
+      "Tables",
+      "Task lists"
     ],
     "featured": false
   },
@@ -998,19 +892,16 @@ const entries: CertificationEntry[] = [
     "image": "/img/Certificates/images/Learn-Modern-JavaScript-certificate.jpg",
     "secondaryImage": "/img/javascript-1-3096.jpg",
     "pdf": "/img/Certificates/pdfs/Learn-Modern-JavaScript-certificate.pdf",
-    "summary": "Updated core JavaScript skills with current language features and development practices.",
+    "summary": "Worked through freeCodeCamp's ES6 curriculum, including arrow functions, destructuring, template literals, classes and modules.",
     "descriptions": [],
     "skills": [
-      "ES6 modules and bundlers",
-      "Build tools and task runners",
-      "Package management",
-      "Testing frameworks",
-      "Linting and formatting",
-      "Development environment setup",
-      "Performance monitoring",
-      "Security best practices",
-      "Framework ecosystem",
-      "Continuous integration"
+      "let and const",
+      "Arrow functions",
+      "Default, rest and spread parameters",
+      "Destructuring",
+      "Template literals",
+      "Classes, getters and setters",
+      "Import and export"
     ],
     "featured": false
   },
@@ -1031,16 +922,13 @@ const entries: CertificationEntry[] = [
     "summary": "Studied Next.js for full-stack React applications, including file-based routing, server rendering and data fetching.",
     "descriptions": [],
     "skills": [
-      "Next.js project setup",
       "File-based routing",
-      "Server-side rendering SSR",
-      "Static site generation SSG",
-      "Incremental static regeneration",
-      "API routes",
-      "Data fetching patterns",
-      "Image optimization",
-      "Deployment strategies",
-      "Performance optimization"
+      "Dynamic routes",
+      "Layouts",
+      "Client and server components",
+      "Image and font optimization",
+      "Data fetching",
+      "Search parameters"
     ],
     "featured": false
   },
@@ -1058,19 +946,17 @@ const entries: CertificationEntry[] = [
     "image": "/img/Certificates/images/Learn-Node.js-certificate.jpg",
     "secondaryImage": "/img/express-js-1-3096.jpg",
     "pdf": "/img/Certificates/pdfs/Learn-Node.js-certificate.pdf",
-    "summary": "Studied server-side JavaScript with Node.js, including core modules, the file system, streams and HTTP servers.",
+    "summary": "Studied server-side JavaScript with Node.js, building REST APIs with its HTTP, file system and path modules.",
     "descriptions": [],
     "skills": [
-      "Node.js fundamentals",
-      "Core modules and APIs",
-      "File system operations",
-      "Streams and buffers",
-      "Event emitters",
-      "Asynchronous programming",
-      "Error handling",
-      "Process management",
-      "Package management",
-      "Performance and optimization"
+      "HTTP module",
+      "REST APIs",
+      "Routing",
+      "Path and query parameters",
+      "File system and path modules",
+      "CORS",
+      "Input sanitization",
+      "Server-Sent Events"
     ],
     "featured": false
   },
@@ -1090,16 +976,12 @@ const entries: CertificationEntry[] = [
     "summary": "Studied retrieval-augmented generation, using embeddings and vector search to ground AI answers in real source material.",
     "descriptions": [],
     "skills": [
-      "RAG fundamentals",
-      "Vector embeddings",
+      "Embeddings",
       "Vector databases",
       "Semantic search",
-      "Retrieval strategies",
-      "Prompt augmentation",
-      "Ranking and reranking",
-      "Evaluation metrics",
-      "Integration patterns",
-      "Advanced RAG techniques"
+      "Splitting text into chunks",
+      "Generating answers from retrieved text",
+      "Error handling"
     ],
     "featured": false
   },
@@ -1120,16 +1002,11 @@ const entries: CertificationEntry[] = [
     "summary": "Built a Tic Tac Toe game in React, using hooks to manage game state and turns.",
     "descriptions": [],
     "skills": [
-      "useState hook",
-      "useEffect hook",
-      "useContext hook",
-      "Custom hooks creation",
-      "useReducer hook",
-      "useCallback and useMemo",
-      "useRef hook",
-      "Game logic implementation",
-      "State management patterns",
-      "Performance optimization"
+      "useState",
+      "Components and props",
+      "Click handling",
+      "Game logic",
+      "Move history"
     ],
     "featured": false
   },
@@ -1147,19 +1024,16 @@ const entries: CertificationEntry[] = [
     "image": "/img/Certificates/images/Learn-React-Styled-Components-certificate.jpg",
     "secondaryImage": "/img/reflections/ui_design_ref.jpg",
     "pdf": "/img/Certificates/pdfs/Learn-React-Styled-Components-certificate.pdf",
-    "summary": "Styled a React project with styled-components, including dynamic styles, shared themes and reusable styled elements.",
+    "summary": "Styled a React project with styled-components, including styling through props, extending styles, nesting and animations.",
     "descriptions": [],
     "skills": [
-      "Styled-components basics",
-      "Component styling",
-      "Dynamic styling",
-      "Props and styling",
-      "Theming support",
-      "Global styles",
+      "Styled-components setup",
+      "Styling through props",
       "Extending styles",
-      "Animation with styled-components",
-      "Performance optimization",
-      "Best practices"
+      "Polymorphic components",
+      "Conditional styles",
+      "Nesting",
+      "Animations"
     ],
     "featured": false
   },
@@ -1180,16 +1054,13 @@ const entries: CertificationEntry[] = [
     "summary": "Learned Svelte by building a chatbot, using reactive state, components and event handling.",
     "descriptions": [],
     "skills": [
-      "Svelte basics",
-      "Reactive variables",
-      "Component state",
+      "Components",
+      "Slots",
+      "Templating",
       "Event handling",
-      "Conditional rendering",
-      "Loops and iteration",
-      "Props and communication",
-      "Lifecycle methods",
-      "Animation and transitions",
-      "Building complete applications"
+      "Event dispatching",
+      "Reactivity",
+      "Binding"
     ],
     "featured": false
   },
@@ -1211,16 +1082,12 @@ const entries: CertificationEntry[] = [
     "summary": "Learned Tailwind CSS's utility-first approach to building and customizing responsive interfaces. This portfolio is styled with it.",
     "descriptions": [],
     "skills": [
-      "Tailwind CSS basics",
-      "Utility-first approach",
-      "Responsive design",
-      "Color systems",
-      "Spacing and sizing",
-      "Typography utilities",
-      "Layout components",
-      "Customization",
-      "Optimization techniques",
-      "Building with Tailwind"
+      "Utility classes",
+      "Sizing and spacing",
+      "Typography",
+      "Flexbox layouts",
+      "State modifiers",
+      "Responsive design"
     ],
     "featured": false
   },
@@ -1241,16 +1108,13 @@ const entries: CertificationEntry[] = [
     "summary": "Built a mobile web app backed by Firebase, with data that stays in sync in real time.",
     "descriptions": [],
     "skills": [
-      "Firebase setup and configuration",
-      "Authentication methods",
-      "Cloud Firestore fundamentals",
-      "Real-time data synchronization",
-      "Cloud Storage integration",
+      "Firebase Realtime Database",
       "Security rules",
-      "Hosting and deployment",
-      "Functions and triggers",
-      "Performance optimization",
-      "Building complete mobile apps"
+      "Realtime updates",
+      "DOM manipulation",
+      "Mobile-friendly layout",
+      "Web application manifest",
+      "Netlify deployment"
     ],
     "featured": false
   },
@@ -1271,16 +1135,12 @@ const entries: CertificationEntry[] = [
     "summary": "Learned to use AI assistants such as ChatGPT as a coding partner for generating, understanding and debugging code.",
     "descriptions": [],
     "skills": [
-      "AI tools overview",
-      "Effective prompting techniques",
-      "Code generation with AI",
-      "Debugging with AI assistance",
-      "Learning with AI tutors",
-      "AI for documentation",
-      "Collaborative development with AI",
-      "Ethical AI usage",
-      "Limitations and best practices",
-      "Building with AI-assisted development"
+      "Building with ChatGPT",
+      "Debugging with AI",
+      "Improving code with feedback",
+      "Chrome extensions",
+      "GitHub and Netlify deployment",
+      "Firebase"
     ],
     "featured": false
   },
@@ -1301,16 +1161,12 @@ const entries: CertificationEntry[] = [
     "summary": "Learned to use TypeScript to catch errors before code runs, including type annotations, custom types, unions and generics.",
     "descriptions": [],
     "skills": [
-      "TypeScript basics",
-      "Type annotations",
-      "Interfaces and types",
+      "Custom and literal types",
+      "Unions and narrowing",
+      "Utility types",
       "Generics",
-      "Classes and inheritance",
-      "Enums and unions",
-      "Decorators",
-      "Module system",
-      "Advanced type patterns",
-      "Building with TypeScript"
+      "Typing React components",
+      "Typing Express servers"
     ],
     "featured": true
   },
@@ -1330,16 +1186,13 @@ const entries: CertificationEntry[] = [
     "summary": "Completed an 8-hour UI design course applying color, typography, spacing and layout principles in HTML and CSS.",
     "descriptions": [],
     "skills": [
-      "Design fundamentals",
-      "Color theory and palettes",
-      "Typography in UI",
-      "Layout and grids",
-      "Component design",
-      "Accessibility in design",
-      "Design systems",
-      "Prototyping",
-      "User feedback and iteration",
-      "Building design portfolios"
+      "White space and alignment",
+      "Contrast and scale",
+      "Typography",
+      "Color",
+      "Visual hierarchy",
+      "Mobile-first layouts",
+      "Responsive navigation"
     ],
     "featured": false
   },
@@ -1357,19 +1210,16 @@ const entries: CertificationEntry[] = [
     "image": "/img/Certificates/images/Learn-Unit-Testing-certificate.jpg",
     "secondaryImage": "/img/reflections/unit_testing_ref.jpg",
     "pdf": "/img/Certificates/pdfs/Learn-Unit-Testing-certificate.pdf",
-    "summary": "Learned to write unit tests alongside code, covering test-driven development and choosing what to test.",
+    "summary": "Learned unit testing in JavaScript with Jasmine, including organizing tests, preparing test data, spies and mocks.",
     "descriptions": [],
     "skills": [
-      "Unit testing fundamentals",
-      "Test frameworks and tools",
-      "Writing effective tests",
-      "Mocking and stubbing",
-      "Test-driven development",
-      "Code coverage",
-      "Async testing",
-      "Integration testing",
-      "Testing best practices",
-      "Continuous integration testing"
+      "Jasmine setup",
+      "Structuring tests",
+      "Grouping tests",
+      "Setup with beforeEach",
+      "Spies",
+      "Mocks",
+      "Matchers"
     ],
     "featured": false
   },
@@ -1390,16 +1240,13 @@ const entries: CertificationEntry[] = [
     "summary": "Studied Vue.js for building user interfaces, including reactive data, components, events and conditional rendering.",
     "descriptions": [],
     "skills": [
-      "Vue basics and setup",
-      "Reactive data binding",
-      "Components and composition",
+      "Vue components",
+      "Reactivity",
+      "Template syntax",
       "Event handling",
-      "Form handling",
-      "Conditional rendering",
-      "List rendering",
-      "Lifecycle hooks",
-      "Vuex state management",
-      "Building complete applications"
+      "Conditional and list rendering",
+      "Computed properties",
+      "v-model bindings"
     ],
     "featured": false
   },
@@ -1420,16 +1267,11 @@ const entries: CertificationEntry[] = [
     "summary": "Learned to build AI assistants with OpenAI's Assistants API, including managing conversations and retrieving information from files.",
     "descriptions": [],
     "skills": [
-      "Assistants API basics",
-      "Creating and managing assistants",
-      "Thread and message management",
-      "Function calling capabilities",
-      "Retrieval and knowledge bases",
-      "Building conversational interfaces",
-      "Error handling and edge cases",
-      "Integration with applications",
-      "Performance optimization",
-      "Real-world use cases"
+      "Creating assistants",
+      "Threads and messages",
+      "Runs",
+      "Knowledge retrieval",
+      "Movie chatbot project"
     ],
     "featured": false
   },
@@ -1449,16 +1291,14 @@ const entries: CertificationEntry[] = [
     "summary": "Learned to write prompts that produce useful results in web development, from generating code to debugging and documentation.",
     "descriptions": [],
     "skills": [
-      "Prompt engineering fundamentals",
-      "Crafting effective prompts",
-      "Code generation techniques",
-      "Debugging with AI",
-      "Architectural guidance from AI",
-      "Testing with AI assistance",
-      "Documentation generation",
-      "Performance optimization prompts",
-      "Security and best practices",
-      "Advanced prompt patterns"
+      "Breaking tasks into steps",
+      "Iterating on prompts",
+      "Role-based prompting",
+      "Prompting with examples",
+      "Generating code",
+      "Edge cases and test cases",
+      "Debugging",
+      "Documenting code"
     ],
     "featured": false
   }
