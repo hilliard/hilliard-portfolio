@@ -29,3 +29,6 @@ Thumbs.db
 playwright-report/
 test-results/
 coverage/
+
+# private reference notes
+docs/agents/Job-Dates.md

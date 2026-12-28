@@ -232,7 +232,7 @@ const entries: CareerEntry[] = [
     contentTitle: "Pioneering Miniaturized Digital Storage & US Patent Innovation",
     content: [
       "At DataSonix, I co-founded the engineering efforts behind Pereos, one of the world's smallest digital tape drives designed for portable computing and high-density data backup.",
-      "This work required deep hardware-software co-design: writing low-level firmware, establishing meticulous quality control labs, developing SCSI/parallel communication layers, and ensuring extreme mechanical precision.",
+      "This work required deep hardware-software co-design: establishing meticulous quality control labs, developing SCSI/parallel communication layers, and ensuring extreme mechanical precision.",
       "During my time at DataSonix, I was also awarded US Patent 5,960,460, \"Non-Intrusive Replication of Hard Disk\", on September 28, 1999."
     ],
     achievements: [
