@@ -65,8 +65,9 @@ test('featured entries exist, and previous/next wrap around', () => {
   assert.equal(findJob('no-such-job'), undefined);
 });
 
-test('the removed Learn Markdown duplicate still resolves', () => {
+test('removed duplicates still resolve', () => {
   assert.equal(findCertification('learnmarkdown')?.entry.slug, 'learn-markdown');
+  assert.equal(findCertification('intro-to-typescript')?.entry.slug, 'learn-typescript');
 });
 
 test('pages do not type counts or link to entries that do not exist', () => {
