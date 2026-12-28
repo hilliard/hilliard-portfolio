@@ -5,7 +5,7 @@ import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
 const siteUrl =
-  process.env.SITE_URL || process.env.PUBLIC_SITE_URL || 'https://hilliardportfolio.com';
+  process.env.SITE_URL || process.env.PUBLIC_SITE_URL || 'https://hilliardscott.com';
 
 // https://astro.build/config
 export default defineConfig({
