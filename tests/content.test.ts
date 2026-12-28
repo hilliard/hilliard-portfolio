@@ -51,6 +51,11 @@ test('titles are written for people, not copied from file names', () => {
   assert.deepEqual(filenames.map((cert) => cert.title), []);
 });
 
+test('no certification repeats its summary in the detail paragraphs', () => {
+  const repeats = certifications.filter((cert) => cert.descriptions.includes(cert.summary));
+  assert.deepEqual(repeats.map((cert) => cert.title), []);
+});
+
 test('featured entries exist, and previous/next wrap around', () => {
   assert.ok(featuredJobs.length > 0 && featuredCertifications.length > 0);
   const first = careerItems[0];

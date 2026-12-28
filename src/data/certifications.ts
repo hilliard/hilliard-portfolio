@@ -22,6 +22,7 @@ interface CertificationEntry {
   secondaryImage?: string;
   pdf?: string;
   summary: string;
+  /** Further paragraphs for the detail page, shown below the summary. Do not repeat the summary. */
   descriptions: string[];
   skills: string[];
   /** Featured certifications all appear on the home page. */
@@ -46,7 +47,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/The-Fullstack-Developer-Path-certificate.pdf",
     "summary": "Complete path to becoming a fullstack developer. This comprehensive program covers both front-end and back-end technologies, databases, deployment, and building complete web applications. Learn to create end-to-end solutions for modern web applications.",
     "descriptions": [
-      "Complete path to becoming a fullstack developer. This comprehensive program covers both front-end and back-end technologies, databases, deployment, and building complete web applications. Learn to create end-to-end solutions for modern web applications.",
       "Master fullstack development and build complete, production-ready web applications from scratch."
     ],
     "skills": [
@@ -78,7 +78,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/The-Front-End-Developer-Career-Path-certificate.pdf",
     "summary": "Complete career path for aspiring front-end developers. This comprehensive program covers HTML, CSS, JavaScript, modern frameworks, and professional development practices. Learn everything you need to launch a successful front-end development career.",
     "descriptions": [
-      "Complete career path for aspiring front-end developers. This comprehensive program covers HTML, CSS, JavaScript, modern frameworks, and professional development practices. Learn everything you need to launch a successful front-end development career.",
       "Master front-end development from basics to advanced techniques and prepare for a rewarding career."
     ],
     "skills": [
@@ -111,7 +110,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/The-AI-Engineering-Path-certificate.pdf",
     "summary": "Complete learning path for AI engineering from fundamentals to advanced applications. This comprehensive course covers machine learning, deep learning, neural networks, and practical AI engineering skills. Learn to build, train, and deploy AI models for real-world problems.",
     "descriptions": [
-      "Complete learning path for AI engineering from fundamentals to advanced applications. This comprehensive course covers machine learning, deep learning, neural networks, and practical AI engineering skills. Learn to build, train, and deploy AI models for real-world problems.",
       "Master the complete AI engineering path and become proficient in modern AI and machine learning technologies."
     ],
     "skills": [
@@ -171,7 +169,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-to-Astro-certificate.pdf",
     "summary": "Learn Astro, a modern web framework for building faster, content-focused websites. This course teaches you how to build serverless websites with Astro's innovative approach to web development. You'll learn how to create performant, scalable web applications using Astro's unique architecture and tools.",
     "descriptions": [
-      "Learn Astro, a modern web framework for building faster, content-focused websites. This course teaches you how to build serverless websites with Astro's innovative approach to web development. You'll learn how to create performant, scalable web applications using Astro's unique architecture and tools.",
       "Discover how Astro enables you to build web applications at scale with a focus on performance, developer experience, and content delivery."
     ],
     "skills": [
@@ -204,7 +201,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-To-Model-Context-Protocol (MCP)-certificate.pdf",
     "summary": "Learn the Model Context Protocol, a standardized way for AI models to interact with external tools and data sources. This course introduces you to MCP architecture, how to build MCP servers and clients, and how to integrate them with your AI applications for enhanced functionality.",
     "descriptions": [
-      "Learn the Model Context Protocol, a standardized way for AI models to interact with external tools and data sources. This course introduces you to MCP architecture, how to build MCP servers and clients, and how to integrate them with your AI applications for enhanced functionality.",
       "Master the fundamentals of MCP and learn how to extend AI models with access to custom tools and data sources for more powerful intelligent applications."
     ],
     "skills": [
@@ -237,7 +233,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-AI-Agents-certificate.pdf",
     "summary": "Master AI agents and autonomous systems. This course explores how to build intelligent agents that can reason, plan, and take actions. Learn about agent architectures, decision-making systems, and practical applications of AI agents in real-world scenarios.",
     "descriptions": [
-      "Master AI agents and autonomous systems. This course explores how to build intelligent agents that can reason, plan, and take actions. Learn about agent architectures, decision-making systems, and practical applications of AI agents in real-world scenarios.",
       "Discover the power of AI agents and learn to build autonomous systems that can solve complex problems."
     ],
     "skills": [
@@ -269,7 +264,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Build-Developer-Portfolio-certificate.pdf",
     "summary": "As developers and designers, we need to ways to showcase our skills to potential employers.",
     "descriptions": [
-      "As developers and designers, we need to ways to showcase our skills to potential employers.",
       "This course will take you through every single step of building a neat-looking portfolio website. You'll also learn to customize it to suit your personal style. Towards the end of the course, you will learn how to deploy the site to DigitalOcean, so that you will end up with a live website upon completing the course!"
     ],
     "skills": [
@@ -298,10 +292,8 @@ const entries: CertificationEntry[] = [
     "image": "/img/Certificates/images/Build-Multipage-Web-App-certificate.jpg",
     "secondaryImage": "/img/3D-Architect-draw-480.jpg",
     "pdf": "/img/Certificates/pdfs/Build-Multipage-Web-App-certificate.pdf",
-    "summary": "Build a Multi-Page Website with HTML and CSS is the perfect course for frontend developers  who   want to practice bringing high-quality Figma designs to life in the browser.\r\n\r\n                    It’s the ultimate collab: Frontend Mentor on design, Scrimba on toolkit, Kevin Powell as a guide and you as developer.\r\n\r\n                    During the course, you’ll test your HTML, CSS and JavaScript skills by building out a responsive, multi-page site featuring a homepage, buttons, a navigation bar, tabs, keyboard navigation and underline, dot and number indicators.\r\n\r\n                    You’ll also learn how to create an effective design system to ensure that your site is sharp and professional, and your coding is as efficient as possible.\r\n\r\n                    You’ll get as much independent practice as possible in this course, using detailed designs in Figma to craft a site which looks amazing on a variety of screen sizes and browsers.\r\n\r\n                    Thanks to Scrimba interactive technology, you’ll build the muscle memory you need to become a truly efficient developer.\r\n\r\n                    After completing this course, you’ll have a deep understanding of CSS and responsive design and the knowledge to build an interactive site which users will adore.\r\n\r\n                    Support during the course: While we can't offer one-to-one support (yet!), our friendly Discord community is waiting to welcome your questions, share ideas with you, or just chat on a coffee break.",
-    "descriptions": [
-      "Build a Multi-Page Website with HTML and CSS is the perfect course for frontend developers  who   want to practice bringing high-quality Figma designs to life in the browser.\r\n\r\n                    It’s the ultimate collab: Frontend Mentor on design, Scrimba on toolkit, Kevin Powell as a guide and you as developer.\r\n\r\n                    During the course, you’ll test your HTML, CSS and JavaScript skills by building out a responsive, multi-page site featuring a homepage, buttons, a navigation bar, tabs, keyboard navigation and underline, dot and number indicators.\r\n\r\n                    You’ll also learn how to create an effective design system to ensure that your site is sharp and professional, and your coding is as efficient as possible.\r\n\r\n                    You’ll get as much independent practice as possible in this course, using detailed designs in Figma to craft a site which looks amazing on a variety of screen sizes and browsers.\r\n\r\n                    Thanks to Scrimba interactive technology, you’ll build the muscle memory you need to become a truly efficient developer.\r\n\r\n                    After completing this course, you’ll have a deep understanding of CSS and responsive design and the knowledge to build an interactive site which users will adore.\r\n\r\n                    Support during the course: While we can't offer one-to-one support (yet!), our friendly Discord community is waiting to welcome your questions, share ideas with you, or just chat on a coffee break."
-    ],
+    "summary": "Built a responsive, multi-page website from professional Figma designs using HTML, CSS and JavaScript, including a reusable design system, accessible tabs and keyboard navigation.",
+    "descriptions": [],
     "skills": [
       "Creating design systems",
       "CSS resets",
@@ -344,7 +336,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Build-React-Project-Build-A-Movie-Search-Project-certificate.pdf",
     "summary": "This project-based course teaches you how to build a movie search application using React. You'll learn how to work with APIs, manage state, handle user input, and create a responsive interface. Throughout the course, you'll practice building features like search functionality, movie listings, and detailed movie information pages.",
     "descriptions": [
-      "This project-based course teaches you how to build a movie search application using React. You'll learn how to work with APIs, manage state, handle user input, and create a responsive interface. Throughout the course, you'll practice building features like search functionality, movie listings, and detailed movie information pages.",
       "By the end of this course, you'll have a fully functional React application that demonstrates your ability to work with modern JavaScript frameworks and create interactive user experiences."
     ],
     "skills": [
@@ -377,7 +368,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Build-Reusable-React-Components-certificate.pdf",
     "summary": "Learn to create reusable and maintainable React components that follow best practices. This course covers component composition patterns, prop management, state lifting, and component reusability principles. You'll understand how to design components that are flexible, easy to test, and can be used across multiple projects.",
     "descriptions": [
-      "Learn to create reusable and maintainable React components that follow best practices. This course covers component composition patterns, prop management, state lifting, and component reusability principles. You'll understand how to design components that are flexible, easy to test, and can be used across multiple projects.",
       "Master the skills needed to write clean, efficient React code that scales well and makes your applications easier to maintain and enhance."
     ],
     "skills": [
@@ -409,7 +399,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Build-Websites-with-Figma,-HTML,-CSS,-and-JavaScript-certificate.pdf",
     "summary": "Learn the complete workflow of taking a design from Figma and converting it into a functional, responsive website. This course bridges the gap between design and development, showing you how to collaborate with designers and implement their vision with code. You'll work with real Figma designs and build them out using clean HTML, CSS, and JavaScript.",
     "descriptions": [
-      "Learn the complete workflow of taking a design from Figma and converting it into a functional, responsive website. This course bridges the gap between design and development, showing you how to collaborate with designers and implement their vision with code. You'll work with real Figma designs and build them out using clean HTML, CSS, and JavaScript.",
       "Gain hands-on experience with the tools and techniques used by professional web developers to create beautiful, interactive websites that match designer specifications."
     ],
     "skills": [
@@ -442,7 +431,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Deploy-AI-apps-with-Cloudflare-certificate.pdf",
     "summary": "Learn how to deploy AI applications using Cloudflare's powerful infrastructure and AI services. This course covers the entire deployment process from development to production, including how to leverage Cloudflare Workers, AI models, and edge computing for fast, reliable AI application delivery.",
     "descriptions": [
-      "Learn how to deploy AI applications using Cloudflare's powerful infrastructure and AI services. This course covers the entire deployment process from development to production, including how to leverage Cloudflare Workers, AI models, and edge computing for fast, reliable AI application delivery.",
       "Discover how to build scalable AI applications that run on the edge, providing low-latency responses and reduced infrastructure costs while maintaining high reliability."
     ],
     "skills": [
@@ -474,7 +462,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Flexbox-TuLearn-CSS-Flexbox-certificate.pdf",
     "summary": "Master CSS Flexbox and make responsive layouts a breeze. This comprehensive course covers all aspects of Flexbox, from basic properties to advanced techniques. You'll learn how to create flexible, responsive layouts without complex hacks or workarounds using this powerful CSS module.",
     "descriptions": [
-      "Master CSS Flexbox and make responsive layouts a breeze. This comprehensive course covers all aspects of Flexbox, from basic properties to advanced techniques. You'll learn how to create flexible, responsive layouts without complex hacks or workarounds using this powerful CSS module.",
       "Build your confidence in using Flexbox by working through practical exercises and real-world examples that show how modern web developers create responsive layouts efficiently and elegantly."
     ],
     "skills": [
@@ -506,7 +493,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Front-End-Developer-Interview-Tips.pdf",
     "summary": "Ace your front-end developer interviews with practical tips and strategies. This course prepares you for technical interviews by covering common question types, coding challenges, and behavioral interview techniques. Learn how to communicate your skills effectively and demonstrate your expertise to potential employers.",
     "descriptions": [
-      "Ace your front-end developer interviews with practical tips and strategies. This course prepares you for technical interviews by covering common question types, coding challenges, and behavioral interview techniques. Learn how to communicate your skills effectively and demonstrate your expertise to potential employers.",
       "Build confidence in your interview preparation with insider knowledge from experienced developers and learn the strategies that land top front-end development positions."
     ],
     "skills": [
@@ -539,7 +525,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-Mistral-AI.pdf",
     "summary": "Learn Mistral AI, a powerful open-source language model, and how to use it for building AI applications. This course covers Mistral API usage, integration with Scrimba projects, and best practices for leveraging Mistral's capabilities in your applications. Discover how Mistral provides efficient, on-device AI processing.",
     "descriptions": [
-      "Learn Mistral AI, a powerful open-source language model, and how to use it for building AI applications. This course covers Mistral API usage, integration with Scrimba projects, and best practices for leveraging Mistral's capabilities in your applications. Discover how Mistral provides efficient, on-device AI processing.",
       "Master Mistral AI and build efficient, intelligent applications with one of the most capable open-source language models."
     ],
     "skills": [
@@ -572,7 +557,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-to-AI-Engineering-certificate.pdf",
     "summary": "Begin your journey into AI engineering with this comprehensive introduction. Learn the fundamentals of artificial intelligence, machine learning concepts, and how to apply them in practical projects. This course provides a solid foundation for understanding AI technologies and how to use them in real-world applications.",
     "descriptions": [
-      "Begin your journey into AI engineering with this comprehensive introduction. Learn the fundamentals of artificial intelligence, machine learning concepts, and how to apply them in practical projects. This course provides a solid foundation for understanding AI technologies and how to use them in real-world applications.",
       "Discover the tools, frameworks, and techniques used by AI engineers to build intelligent systems that solve real problems."
     ],
     "skills": [
@@ -605,7 +589,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-To-Claude-AI-certificate.pdf",
     "summary": "Get started with Claude AI, Anthropic's powerful language model. This course teaches you how to use Claude for various tasks including text analysis, content generation, code assistance, and more. Learn how to integrate Claude into your applications and leverage its capabilities for intelligent automation.",
     "descriptions": [
-      "Get started with Claude AI, Anthropic's powerful language model. This course teaches you how to use Claude for various tasks including text analysis, content generation, code assistance, and more. Learn how to integrate Claude into your applications and leverage its capabilities for intelligent automation.",
       "Learn the fundamentals of working with Claude AI and discover how to build intelligent applications with one of the most advanced language models available."
     ],
     "skills": [
@@ -637,7 +620,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-To-Dall-E-certificate.pdf",
     "summary": "Explore Dall-E, OpenAI's powerful image generation model. This course teaches you how to use Dall-E's API to create and manipulate images programmatically. Learn prompt engineering for image generation, integration with applications, and best practices for creating compelling visual content with AI.",
     "descriptions": [
-      "Explore Dall-E, OpenAI's powerful image generation model. This course teaches you how to use Dall-E's API to create and manipulate images programmatically. Learn prompt engineering for image generation, integration with applications, and best practices for creating compelling visual content with AI.",
       "Learn to harness the power of Dall-E to generate, edit, and create variations of images using natural language prompts."
     ],
     "skills": [
@@ -669,7 +651,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-To-NestJS-certificate.pdf",
     "summary": "Get started with NestJS, a progressive Node.js framework for building efficient and scalable server-side applications. This course teaches you NestJS fundamentals, including modules, controllers, services, and dependency injection. Build production-ready APIs with TypeScript and NestJS.",
     "descriptions": [
-      "Get started with NestJS, a progressive Node.js framework for building efficient and scalable server-side applications. This course teaches you NestJS fundamentals, including modules, controllers, services, and dependency injection. Build production-ready APIs with TypeScript and NestJS.",
       "Learn the NestJS framework and discover how to build robust, maintainable backend applications following architectural best practices."
     ],
     "skills": [
@@ -702,7 +683,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-to-Supabase-certificate.pdf",
     "summary": "Learn Supabase, an open-source Firebase alternative that provides a complete backend-as-a-service platform. This course covers user authentication, real-time database operations, file storage, and edge functions. Build production-ready applications with Supabase's powerful features.",
     "descriptions": [
-      "Learn Supabase, an open-source Firebase alternative that provides a complete backend-as-a-service platform. This course covers user authentication, real-time database operations, file storage, and edge functions. Build production-ready applications with Supabase's powerful features.",
       "Discover how to use Supabase to quickly build and deploy full-stack applications with authentication, databases, and real-time capabilities."
     ],
     "skills": [
@@ -735,7 +715,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-To-TypeScript-certificate.pdf",
     "summary": "Learn TypeScript and add static typing to your JavaScript applications. This course covers TypeScript basics, type annotations, interfaces, and how to use TypeScript in various projects. Discover how TypeScript improves code quality and developer experience with its powerful type system.",
     "descriptions": [
-      "Learn TypeScript and add static typing to your JavaScript applications. This course covers TypeScript basics, type annotations, interfaces, and how to use TypeScript in various projects. Discover how TypeScript improves code quality and developer experience with its powerful type system.",
       "Master TypeScript and build more maintainable, error-free applications with advanced type checking and tooling support."
     ],
     "skills": [
@@ -767,7 +746,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Intro-to-Vite-certificate.pdf",
     "summary": "Learn Vite, a next-generation frontend build tool that provides a faster and leaner development experience. This course covers Vite setup, hot module replacement, and optimized production builds. Discover how Vite improves developer experience and build performance for modern web applications.",
     "descriptions": [
-      "Learn Vite, a next-generation frontend build tool that provides a faster and leaner development experience. This course covers Vite setup, hot module replacement, and optimized production builds. Discover how Vite improves developer experience and build performance for modern web applications.",
       "Master Vite and experience ultra-fast development with instant module replacement and lightning-quick builds."
     ],
     "skills": [
@@ -799,7 +777,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Introduction-to-ES6+-certificate.pdf",
     "summary": "Master modern JavaScript with ES6+ features that power contemporary web development. This course covers arrow functions, destructuring, template literals, classes, promises, async/await, and more. Learn how ES6+ features make JavaScript code more readable, maintainable, and powerful.",
     "descriptions": [
-      "Master modern JavaScript with ES6+ features that power contemporary web development. This course covers arrow functions, destructuring, template literals, classes, promises, async/await, and more. Learn how ES6+ features make JavaScript code more readable, maintainable, and powerful.",
       "Discover the modern JavaScript syntax and features that enable developers to write cleaner, more efficient code."
     ],
     "skills": [
@@ -832,7 +809,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Advanced-React-certification.pdf",
     "summary": "Take your React skills to the next level with advanced concepts and patterns. This course covers React hooks deep dives, performance optimization, state management solutions, and architectural patterns for large-scale applications. Learn how to build enterprise-grade React applications.",
     "descriptions": [
-      "Take your React skills to the next level with advanced concepts and patterns. This course covers React hooks deep dives, performance optimization, state management solutions, and architectural patterns for large-scale applications. Learn how to build enterprise-grade React applications.",
       "Master advanced React techniques and patterns that enable you to build complex, high-performance applications at scale."
     ],
     "skills": [
@@ -864,7 +840,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Basic-JavaScript-certificate.pdf",
     "summary": "Start your JavaScript journey with this comprehensive basics course. Learn variables, data types, operators, control flow, functions, and DOM manipulation. This course provides a solid foundation for web development and prepares you for more advanced JavaScript concepts.",
     "descriptions": [
-      "Start your JavaScript journey with this comprehensive basics course. Learn variables, data types, operators, control flow, functions, and DOM manipulation. This course provides a solid foundation for web development and prepares you for more advanced JavaScript concepts.",
       "Master the fundamentals of JavaScript and build the skills needed to create interactive web applications."
     ],
     "skills": [
@@ -896,7 +871,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Context-Engineering-certificate.pdf",
     "summary": "Master the art of context engineering for AI models. Learn how to structure prompts effectively, manage token usage, and provide the right context for optimal AI responses. This course teaches advanced techniques for working with language models and getting the best results from AI systems.",
     "descriptions": [
-      "Master the art of context engineering for AI models. Learn how to structure prompts effectively, manage token usage, and provide the right context for optimal AI responses. This course teaches advanced techniques for working with language models and getting the best results from AI systems.",
       "Discover the strategies and techniques that experienced AI practitioners use to craft effective context for language models."
     ],
     "skills": [
@@ -929,7 +903,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-D3.js-certificate.pdf",
     "summary": "Master D3.js and create stunning data visualizations for the web. This course covers DOM manipulation, scales, axes, transitions, and complex visualization patterns. Learn how to transform raw data into compelling interactive visualizations that tell stories and engage users.",
     "descriptions": [
-      "Master D3.js and create stunning data visualizations for the web. This course covers DOM manipulation, scales, axes, transitions, and complex visualization patterns. Learn how to transform raw data into compelling interactive visualizations that tell stories and engage users.",
       "Become proficient with D3.js and unlock the ability to create sophisticated data visualizations that bring insights to life."
     ],
     "skills": [
@@ -962,7 +935,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Express.js-certificate.pdf",
     "summary": "Learn Express.js and build robust web applications with Node.js. This course covers routing, middleware, error handling, and database integration. Master the fundamentals of Express.js and build RESTful APIs and full-stack applications efficiently.",
     "descriptions": [
-      "Learn Express.js and build robust web applications with Node.js. This course covers routing, middleware, error handling, and database integration. Master the fundamentals of Express.js and build RESTful APIs and full-stack applications efficiently.",
       "Become proficient with Express.js and develop the skills to build scalable server-side applications."
     ],
     "skills": [
@@ -995,7 +967,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Firebase-certificate.pdf",
     "summary": "Learn Firebase and build real-time applications with Google's cloud platform. This course covers Realtime Database, Firestore, Authentication, Hosting, and Cloud Functions. Build complete applications with Firebase's comprehensive suite of backend services.",
     "descriptions": [
-      "Learn Firebase and build real-time applications with Google's cloud platform. This course covers Realtime Database, Firestore, Authentication, Hosting, and Cloud Functions. Build complete applications with Firebase's comprehensive suite of backend services.",
       "Master Firebase and accelerate your development by leveraging a powerful backend-as-a-service platform."
     ],
     "skills": [
@@ -1028,7 +999,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Interactive-React-certificate.pdf",
     "summary": "Build interactive and dynamic React applications that engage users. This course teaches techniques for handling user interactions, managing state effectively, and creating responsive interfaces. Learn how to create compelling user experiences with React.",
     "descriptions": [
-      "Build interactive and dynamic React applications that engage users. This course teaches techniques for handling user interactions, managing state effectively, and creating responsive interfaces. Learn how to create compelling user experiences with React.",
       "Master the techniques to build interactive React applications that respond to user input and provide engaging experiences."
     ],
     "skills": [
@@ -1060,7 +1030,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-JavaScript-certificate.pdf",
     "summary": "Deepen your JavaScript knowledge with intermediate and advanced concepts. This course builds on basics to cover closures, asynchronous programming, event loop, and design patterns. Become a proficient JavaScript developer capable of writing complex applications.",
     "descriptions": [
-      "Deepen your JavaScript knowledge with intermediate and advanced concepts. This course builds on basics to cover closures, asynchronous programming, event loop, and design patterns. Become a proficient JavaScript developer capable of writing complex applications.",
       "Master JavaScript and develop the deep understanding needed to build sophisticated web applications."
     ],
     "skills": [
@@ -1092,7 +1061,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Markdown-certificate.pdf",
     "summary": "Master Markdown, the lightweight markup language used across the web. This course covers syntax, formatting, extensions, and practical applications. Learn to write clean, readable documentation and content with Markdown.",
     "descriptions": [
-      "Master Markdown, the lightweight markup language used across the web. This course covers syntax, formatting, extensions, and practical applications. Learn to write clean, readable documentation and content with Markdown.",
       "Become proficient with Markdown and create well-formatted content efficiently."
     ],
     "skills": [
@@ -1124,7 +1092,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Modern-JavaScript-certificate.pdf",
     "summary": "Learn contemporary JavaScript development practices and tools. This course covers modern tooling, build processes, module systems, and latest language features. Stay current with JavaScript best practices used in professional development.",
     "descriptions": [
-      "Learn contemporary JavaScript development practices and tools. This course covers modern tooling, build processes, module systems, and latest language features. Stay current with JavaScript best practices used in professional development.",
       "Master modern JavaScript development and stay up-to-date with current industry practices and tooling."
     ],
     "skills": [
@@ -1157,7 +1124,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Next.js-certificate.pdf",
     "summary": "Build production-ready React applications with Next.js. This course covers server-side rendering, static generation, API routes, and deployment. Learn how to create fast, SEO-friendly applications with Next.js.",
     "descriptions": [
-      "Build production-ready React applications with Next.js. This course covers server-side rendering, static generation, API routes, and deployment. Learn how to create fast, SEO-friendly applications with Next.js.",
       "Master Next.js and build full-stack React applications with advanced features and optimization."
     ],
     "skills": [
@@ -1190,7 +1156,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Node.js-certificate.pdf",
     "summary": "Build server-side applications with Node.js. This course covers core modules, file operations, streams, event emitters, and async patterns. Learn how to create scalable backend applications with JavaScript.",
     "descriptions": [
-      "Build server-side applications with Node.js. This course covers core modules, file operations, streams, event emitters, and async patterns. Learn how to create scalable backend applications with JavaScript.",
       "Master Node.js and become proficient in server-side JavaScript development."
     ],
     "skills": [
@@ -1222,7 +1187,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-RAG-certificate.pdf",
     "summary": "Master Retrieval-Augmented Generation RAG systems for building knowledge-aware AI applications. This course covers vector databases, semantic search, information retrieval, and prompt engineering for RAG. Learn how to ground AI models with external knowledge.",
     "descriptions": [
-      "Master Retrieval-Augmented Generation RAG systems for building knowledge-aware AI applications. This course covers vector databases, semantic search, information retrieval, and prompt engineering for RAG. Learn how to ground AI models with external knowledge.",
       "Discover how to build RAG systems that enhance AI capabilities with relevant, accurate information retrieval."
     ],
     "skills": [
@@ -1255,7 +1219,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-React-Hooks-certificate.pdf",
     "summary": "Learn React Hooks by building a practical project – Tic Tac Toe game. This hands-on course covers useState, useEffect, useContext, and custom hooks through implementing a classic game. Perfect for mastering hooks through practical application.",
     "descriptions": [
-      "Learn React Hooks by building a practical project – Tic Tac Toe game. This hands-on course covers useState, useEffect, useContext, and custom hooks through implementing a classic game. Perfect for mastering hooks through practical application.",
       "Master React Hooks through project-based learning and build interactive applications with modern React patterns."
     ],
     "skills": [
@@ -1288,7 +1251,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-React-Styled-Components-certificate.pdf",
     "summary": "Master styled-components for styling React applications with CSS-in-JS. This course covers component-scoped styling, global styles, theming, and advanced styling patterns. Learn how styled-components simplifies styling and improves component reusability.",
     "descriptions": [
-      "Master styled-components for styling React applications with CSS-in-JS. This course covers component-scoped styling, global styles, theming, and advanced styling patterns. Learn how styled-components simplifies styling and improves component reusability.",
       "Discover the power of styled-components and build beautifully styled, scalable React applications."
     ],
     "skills": [
@@ -1321,7 +1283,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Svelte-JS-certificate-.pdf",
     "summary": "Learn Svelte, the modern JavaScript framework that compiles to vanilla JavaScript with exceptional performance. This course covers reactive variables, component state, event handlers, and building interactive applications with minimal boilerplate.",
     "descriptions": [
-      "Learn Svelte, the modern JavaScript framework that compiles to vanilla JavaScript with exceptional performance. This course covers reactive variables, component state, event handlers, and building interactive applications with minimal boilerplate.",
       "Discover how Svelte's unique approach to web development enables faster, more efficient applications with less code."
     ],
     "skills": [
@@ -1355,7 +1316,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Tailwind-CSS-certificate.pdf",
     "summary": "Master Tailwind CSS, a utility-first CSS framework for rapid UI development. This course covers utility classes, responsive design, customization, and building modern interfaces with Tailwind's powerful styling system.",
     "descriptions": [
-      "Master Tailwind CSS, a utility-first CSS framework for rapid UI development. This course covers utility classes, responsive design, customization, and building modern interfaces with Tailwind's powerful styling system.",
       "Learn how Tailwind CSS accelerates development and enables rapid prototyping with a comprehensive set of pre-built utilities."
     ],
     "skills": [
@@ -1388,7 +1348,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-To-Build-A-Mobile-App-with-Firebase-certificate.pdf",
     "summary": "Build mobile applications using Firebase as your backend. This course covers Firebase authentication, cloud firestore, real-time databases, cloud storage, and deployment. Learn to create scalable mobile apps with minimal backend infrastructure.",
     "descriptions": [
-      "Build mobile applications using Firebase as your backend. This course covers Firebase authentication, cloud firestore, real-time databases, cloud storage, and deployment. Learn to create scalable mobile apps with minimal backend infrastructure.",
       "Master Firebase development and create production-ready mobile applications with powerful cloud services."
     ],
     "skills": [
@@ -1421,7 +1380,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-to-Code-with-AI-certificate.pdf",
     "summary": "Learn coding fundamentals using AI assistance tools and resources. This course teaches how to leverage AI tools like ChatGPT and other AI assistants to accelerate learning, solve problems, and enhance productivity in your development workflow.",
     "descriptions": [
-      "Learn coding fundamentals using AI assistance tools and resources. This course teaches how to leverage AI tools like ChatGPT and other AI assistants to accelerate learning, solve problems, and enhance productivity in your development workflow.",
       "Discover how to effectively use AI as a learning companion and productivity tool in your coding journey."
     ],
     "skills": [
@@ -1454,7 +1412,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-TypeScript-certificate.pdf",
     "summary": "Master TypeScript, a typed superset of JavaScript that adds static typing and enhanced tooling. This course covers type annotations, interfaces, generics, and best practices for building scalable, maintainable applications with TypeScript.",
     "descriptions": [
-      "Master TypeScript, a typed superset of JavaScript that adds static typing and enhanced tooling. This course covers type annotations, interfaces, generics, and best practices for building scalable, maintainable applications with TypeScript.",
       "Learn how TypeScript improves code quality, enhances developer experience, and catches errors before runtime."
     ],
     "skills": [
@@ -1486,7 +1443,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-UI-Design-certificate.pdf",
     "summary": "Learn the principles and practices of User Interface Design. This course covers design fundamentals, color theory, typography, layout systems, and creating intuitive interfaces that users love. Develop visual design skills using industry-standard tools.",
     "descriptions": [
-      "Learn the principles and practices of User Interface Design. This course covers design fundamentals, color theory, typography, layout systems, and creating intuitive interfaces that users love. Develop visual design skills using industry-standard tools.",
       "Master UI design principles and create beautiful, functional interfaces that enhance user experience."
     ],
     "skills": [
@@ -1519,7 +1475,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Unit-Testing-certificate.pdf",
     "summary": "Master unit testing practices and frameworks for writing reliable, maintainable code. This course covers test-driven development, testing frameworks, mocking, and best practices for ensuring code quality and preventing regressions.",
     "descriptions": [
-      "Master unit testing practices and frameworks for writing reliable, maintainable code. This course covers test-driven development, testing frameworks, mocking, and best practices for ensuring code quality and preventing regressions.",
       "Learn how to write effective unit tests that improve code quality and developer confidence."
     ],
     "skills": [
@@ -1552,7 +1507,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Learn-Vue-certificate.pdf",
     "summary": "Learn Vue.js, a progressive JavaScript framework for building user interfaces. This course covers Vue fundamentals, reactive data binding, components, state management, and routing. Build interactive web applications with Vue's intuitive API.",
     "descriptions": [
-      "Learn Vue.js, a progressive JavaScript framework for building user interfaces. This course covers Vue fundamentals, reactive data binding, components, state management, and routing. Build interactive web applications with Vue's intuitive API.",
       "Master Vue.js and create dynamic, interactive applications with a developer-friendly framework."
     ],
     "skills": [
@@ -1585,7 +1539,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Free-OpenAI's-Assistants-API-certificate.pdf",
     "summary": "Learn to build intelligent applications using OpenAI's Assistants API. This course teaches you how to create AI-powered assistants that can handle conversations, retrieve information, and perform actions. You'll understand how to integrate the Assistants API into your applications to provide powerful AI capabilities.",
     "descriptions": [
-      "Learn to build intelligent applications using OpenAI's Assistants API. This course teaches you how to create AI-powered assistants that can handle conversations, retrieve information, and perform actions. You'll understand how to integrate the Assistants API into your applications to provide powerful AI capabilities.",
       "Discover the tools and techniques needed to build a new generation of AI applications that leverage OpenAI's cutting-edge language models through the Assistants API."
     ],
     "skills": [
@@ -1617,7 +1570,6 @@ const entries: CertificationEntry[] = [
     "pdf": "/img/Certificates/pdfs/Prompt-Engineering-For-Web-Developers-certificate.pdf",
     "summary": "Learn prompt engineering specifically tailored for web developers. This course teaches how to effectively communicate with AI tools, generate code, debug issues, and accelerate development. Master the art of asking AI the right questions to get better results.",
     "descriptions": [
-      "Learn prompt engineering specifically tailored for web developers. This course teaches how to effectively communicate with AI tools, generate code, debug issues, and accelerate development. Master the art of asking AI the right questions to get better results.",
       "Discover how prompt engineering can revolutionize your web development workflow and boost productivity."
     ],
     "skills": [
