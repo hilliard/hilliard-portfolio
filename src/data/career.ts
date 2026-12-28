@@ -85,11 +85,11 @@ const entries: CareerEntry[] = [
     content: [
       "Led the Extensibility and QA engineering efforts for SketchUp at Trimble, ensuring that third-party developers, architects, and designers had a rock-solid platform for 3D modeling extensions.",
       "Managed test automation frameworks for the SketchUp Ruby API, 3D Warehouse, and cross-platform desktop/web engines.",
-      "Bridged communication between core C++ rendering engineers, product designers, and global developer partners to maintain flawless release quality across millions of active users."
+      "Bridged communication between core C++ rendering engineers, product designers, and global developer partners to improve release quality for users worldwide."
     ],
     achievements: [
       "Architected automated API testing matrices for the SketchUp Ruby Extensibility platform.",
-      "Led agile QA sprints ensuring zero-regression releases for global desktop and web applications.",
+      "Led agile QA sprints that reduced regressions and improved release quality across desktop and web applications.",
       "Collaborated on 3D geometry engine validation and cloud-connected collaboration tools."
     ],
     featured: true
@@ -113,11 +113,11 @@ const entries: CareerEntry[] = [
     content: [
       "Deployed to Addis Ababa, Ethiopia, to architect the core database and analytical systems for the Nile Basin Initiative Decision Support System (DSS), funded by the World Bank.",
       "The Nile Basin DSS is a multi-criteria spatial decision support platform used by 10 riparian countries to model river basin hydrology, optimize dam operations, evaluate agricultural irrigation impact, and foster international cooperation.",
-      "Architected high-reliability relational data models, GIS integration schemas, and simulation data pipelines to ensure absolute precision in cross-border hydrological planning."
+      "Architected high-reliability relational data models, GIS integration schemas, and simulation data pipelines to improve the accuracy of cross-border hydrological planning."
     ],
     achievements: [
       "Architected the multi-tiered database infrastructure for international hydrological simulation models.",
-      "Collaborated with international government ministers, scientists, and environmental engineers across Africa and Europe.",
+      "Collaborated with international government representatives, scientists, and environmental engineers across Africa and Europe.",
       "Ensured rigorous data integrity and high availability for mission-critical environmental forecasting."
     ],
     featured: true
@@ -174,7 +174,7 @@ const entries: CareerEntry[] = [
     ],
     achievements: [
       "Built the entire IT data center and QA testing infrastructure from ground up.",
-      "Pioneered continuous backup validation routines adopted across commercial consumer software.",
+      "Helped develop and validate continuous backup technology used in products from HP, Sony, Dell, Seagate, Carbonite and others.",
       "Supported successful product launches distributed globally in major retail stores and online."
     ],
     featured: true
@@ -452,7 +452,7 @@ const entries: CareerEntry[] = [
       "Celebrated diverse musical styles, uplifting independent musicians and connecting community members through the power of public radio."
     ],
     achievements: [
-      "Directed live weekly on-air broadcasts reaching tens of thousands of listeners along the Colorado Front Range.",
+      "Directed live weekly on-air broadcasts along the Colorado Front Range.",
       "Engineered live multi-channel studio audio for visiting musical performers.",
       "Supported volunteer training and community fundraising drives."
     ]
